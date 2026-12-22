@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>VidaPlena ADM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#edf2f1;--panel:#fff;--ink:#14272a;--dim:#5c7174;--line:#d7e1df;--side:#0b2a2e;--side2:#10373c;--teal:#0e7c74;--teal-d:#0a5d57;--mint:#e2f1ee;--amber:#b4690a;--amber-bg:#fdf0dd;--red:#b3352b;--red-bg:#fbe9e7;--wa:#128c4a;--r:14px}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:96px;resize:vertical}label{display:block;font-size:12.5px;font-weight:600;color:var(--dim);margin:0 0 5px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100dvh}
+aside{background:var(--side);color:#cfe3e0;padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100dvh}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 20px}
+.cross{width:36px;height:36px;border-radius:10px;background:var(--teal);position:relative;flex:none}
+.cross::before,.cross::after{content:"";position:absolute;background:#fff;border-radius:2px;left:50%;top:50%}
+.cross::before{width:16px;height:5px;transform:translate(-50%,-50%)}.cross::after{width:5px;height:16px;transform:translate(-50%,-50%)}
+.brand b{color:#fff;font-family:Archivo;font-size:16.5px;display:block;line-height:1.15}
+.brand small{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;color:#7fb5ae}
+nav{display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;align-items:center;gap:11px;text-align:left;background:none;border:0;color:#cfe3e0;padding:11px 12px;border-radius:10px;font-weight:600;font-size:14.5px;min-height:44px}
+nav button svg{width:18px;height:18px;flex:none;opacity:.8}
+nav button:hover{background:var(--side2)}nav button.on{background:#fff;color:var(--side)}
+nav .n{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--side2);color:#9fd0c9;border-radius:99px;padding:1px 8px}
+nav button.on .n{background:var(--mint);color:var(--teal-d)}
+.side-foot{margin-top:auto;border-top:1px solid #1b454b;padding:14px 8px 2px;font-size:12.5px;color:#8fb8b3}
+.side-foot a{color:#fff;font-weight:700;text-decoration:none;display:block;padding:4px 0;font-family:"IBM Plex Mono",monospace;font-size:13px}
+main{padding:26px 30px 60px;max-width:1080px;width:100%;margin:0 auto;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:26px}.top p{margin:3px 0 0;color:var(--dim);font-size:14px}
+.date{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--dim);text-align:right}
+section{display:none}section.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stat b{font-family:Archivo;font-size:30px;display:block;line-height:1}
+.stat span{font-size:12.5px;color:var(--dim);font-weight:600}
+.stat.warn b{color:var(--amber)}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:14px}
+.card h2{font-size:17px}.card .sub{color:var(--dim);font-size:13.5px;margin:3px 0 14px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 17px;font-weight:700;font-size:14px;min-height:44px;text-decoration:none}
+.btn:hover{background:var(--teal-d)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.wa{background:var(--wa)}.btn.sm{padding:7px 12px;min-height:38px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fff;color:var(--red);border:1px solid #ecc9c5}
+.chan{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.chan:first-of-type{border-top:0}
+.chan small{display:block;color:var(--dim);font-size:12px;font-weight:600}
+.chan b{font-family:"IBM Plex Mono",monospace;font-size:14.5px}
+.acts{display:flex;gap:7px;flex-wrap:wrap}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:26px 18px;text-align:center;color:var(--dim);font-size:14px}
+.empty b{color:var(--ink);display:block;font-family:Archivo;font-size:15.5px;margin-bottom:3px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.field{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-weight:600;font-size:13.5px;min-height:40px}
+.chip.on{background:var(--side);color:#fff;border-color:var(--side)}
+.row{display:flex;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-child{border-top:0}
+.row .who{flex:1;min-width:170px}.row .who b{display:block}
+.row .who span{color:var(--dim);font-size:13px;display:block}
+.tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.tag.a{background:var(--amber-bg);color:var(--amber)}.tag.g{background:var(--mint);color:var(--teal-d)}
+.tag.r{background:var(--red-bg);color:var(--red)}.tag.n{background:#e8eded;color:var(--dim)}
+.svc{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.svc:first-child{border-top:0}.svc .who{flex:1;min-width:0}.svc b{display:block;font-size:14.5px}
+.svc span{color:var(--dim);font-size:13px}.svc.off b,.svc.off span{opacity:.45}
+.sw{width:50px;height:36px;border-radius:99px;border:0;background:#c4d2d0;position:relative;flex:none;padding:0}
+.sw::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.on{background:var(--teal)}.sw.on::after{left:18px}
+.note{background:var(--mint);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:14px}
+.note b{color:var(--teal-d)}
+.note.amber{background:var(--amber-bg)}.note.amber b{color:var(--amber)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.authbar{background:var(--side);color:#d7e9e6;border-radius:var(--r);padding:16px 18px;margin-bottom:14px}
+.authbar h2{color:#fff;font-size:16px}.authbar p{margin:3px 0 12px;font-size:13.5px;color:#9fc4bf}
+.authbar label{color:#9fc4bf}.authbar .ok{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#35d0a5;flex:none;box-shadow:0 0 0 3px rgba(53,208,165,.25)}
+.authbar .who{flex:1;min-width:180px}.authbar .who b{color:#fff;display:block;font-size:14.5px}
+.authbar .who span{font-size:12.5px;color:#9fc4bf}
+.authbar .err{background:#4a1f1a;color:#f3c4bd;border-radius:10px;padding:10px 13px;font-size:13.5px;margin-top:12px}
+.tag.site{background:#e3e9fb;color:#33509e}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--side);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:15px}
+.step i{font-family:"IBM Plex Mono",monospace;font-style:normal;color:var(--teal);font-weight:600;font-size:12px}
+.step b{display:block;margin:4px 0 2px}.step p{margin:0;color:var(--dim);font-size:13px}
+@media(max-width:820px){
+ .app{grid-template-columns:1fr}
+ aside{position:sticky;top:0;z-index:5;height:auto;padding:12px 14px 10px;flex-direction:column;gap:8px}
+ .brand{padding:0 2px}.side-foot{display:none}
+ nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+ nav button{padding:8px 12px;min-height:40px;font-size:13.5px;background:var(--side2);border-radius:99px}
+ nav button svg{display:none}nav .n{margin-left:2px}
+ main{padding:18px 14px 70px}.stats{grid-template-columns:1fr 1fr}
+ .grid,.f2,.f3,.steps{grid-template-columns:1fr}
+ .top h1{font-size:22px}.date{text-align:left}
+}
+/* Entrada Clerk */
+.gate{min-height:100dvh;display:grid;grid-template-columns:1.05fr 1fr}
+.gate-side{background:var(--side);color:#cfe3e0;padding:44px 42px;display:flex;flex-direction:column}
+.gate-side .brand{padding:0 0 56px}
+.gate-side h1{color:#fff;font-size:clamp(28px,3.4vw,40px);line-height:1.12;max-width:14ch}
+.gate-side p{color:#9fc4bf;max-width:42ch;margin:16px 0 0;font-size:15.5px}
+.gate-feats{margin-top:auto;padding-top:44px;display:grid;gap:0}
+.gate-feats div{border-top:1px solid #1b454b;padding:14px 0;display:flex;gap:14px;align-items:baseline}
+.gate-feats i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11.5px;color:#35d0a5}
+.gate-feats b{color:#fff;font-size:14.5px}.gate-feats span{color:#8fb8b3;font-size:13.5px;display:block}
+.gate-main{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 22px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:16px}
+.gate-box{width:100%;max-width:440px;min-width:0}
+.gate-box h2{font-size:20px}.gate-box .sub{color:var(--dim);font-size:13.5px;margin:4px 0 16px}
+.gate-tabs{display:flex;gap:8px;margin-bottom:16px}
+.gate-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:44px;font-weight:700;font-size:14px;color:var(--dim)}
+.gate-tabs button.on{background:var(--side);border-color:var(--side);color:#fff}
+#clerkBox{min-height:300px;width:100%;min-width:0}
+#clerkBox .cl-rootBox,#clerkBox .cl-cardBox,#clerkBox .cl-card{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#clerkBox .cl-card{box-shadow:none;border:1px solid var(--line)}
+#clerkBox [class*="cl-"]{max-width:100%;min-width:0;box-sizing:border-box}
+#clerkBox .cl-alert,#clerkBox .cl-alertText,#clerkBox .cl-formFieldErrorText,#clerkBox .cl-formFieldSuccessText,#clerkBox .cl-identityPreviewText{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+#clerkBox input,#clerkBox button{max-width:100%}
+.gate-msg{border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.gate-msg.red{background:var(--red-bg);color:#7c241d}.gate-msg.red b{color:var(--red)}
+.gate-msg.info{background:var(--mint)}
+.gate-foot{color:var(--dim);font-size:12.5px;text-align:center;max-width:440px;margin:0}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--teal);border-radius:50%;margin:60px auto 14px;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.authbar .warn2{background:#4a3410;color:#f5d9a8;border-radius:10px;padding:10px 13px;font-size:13.5px;margin-top:12px}
+@media(max-width:820px){
+ .gate{grid-template-columns:1fr}
+ .gate-side{padding:22px 20px 26px}.gate-side .brand{padding:0 0 22px}
+ .gate-side h1{font-size:25px;max-width:none}.gate-feats{display:none}
+ .gate-main{justify-content:flex-start;padding:20px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .gate-side p{margin-top:8px;font-size:14.5px}.gate-side .brand{padding-bottom:16px}
+ .gate-tabs button{min-height:48px}
+ #clerkBox .cl-card{border-radius:14px}
+ #clerkBox .cl-main{padding:22px 18px!important}
+ #clerkBox .cl-footer{padding:14px 18px!important}
+ #clerkBox .cl-headerTitle{font-size:20px!important;line-height:1.2!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gate-side">
+    <div class="brand"><span class="cross" aria-hidden="true"></span><span><b>VidaPlena</b><small>ADMINISTRAÇÃO</small></span></div>
+    <h1>A equipa entra aqui.</h1>
+    <p>Pedidos, serviços e contactos. Só para as duas contas da equipa.</p>
+    <div class="gate-feats">
+      <div><i>01</i><div><b>Login pelo Clerk</b><span>Email e senha, ou a conta Google. Sem códigos do Supabase.</span></div></div>
+      <div><i>02</i><div><b>Duas contas, mais ninguém</b><span>Só os emails autorizados da equipa.</span></div></div>
+      <div><i>03</i><div><b>Supabase só nos pedidos</b><span>A base de dados continua a guardar o que o site recebe.</span></div></div>
+    </div>
+  </div>
+  <div class="gate-main">
+    <div class="gate-box">
+      <h2 id="gateTtl">Entrar na ADM</h2>
+      <p class="sub">Use um email da equipa ou continue com o Google.</p>
+      <div id="gateMsg"></div>
+      <div class="gate-tabs" id="gateTabs" hidden>
+        <button id="tabIn" class="on">Entrar</button><button id="tabUp">Criar conta</button>
+      </div>
+      <div id="clerkBox"><div class="spin"></div><p style="text-align:center;color:var(--dim);font-size:14px;margin:0">A ligar ao Clerk…</p></div>
+    </div>
+    <p class="gate-foot">Outra conta não entra: a ADM termina a sessão na hora.</p>
+  </div>
+</div>
+<div class="app" id="app" hidden>
+<aside>
+  <div class="brand"><span class="cross" aria-hidden="true"></span><span><b>VidaPlena</b><small>ADMINISTRAÇÃO</small></span></div>
+  <nav id="nav"></nav>
+  <div class="side-foot">WhatsApp da equipa<a href="https://wa.me/244933625363" target="_blank" rel="noopener">+244 933 625 363</a>Luanda · clínica, domicílio e farmácia</div>
+</aside>
+<main>
+  <div class="top"><div><h1 id="ttl">Painel</h1><p id="sub"></p></div><div class="date" id="date"></div></div>
+  <div id="authbar"></div>
+  <section id="s-painel"></section>
+  <section id="s-pedidos"></section>
+  <section id="s-medicos"></section>
+  <section id="s-servicos"></section>
+  <section id="s-disparos"></section>
+  <section id="s-contactos"></section>
+  <section id="s-ligacao"></section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script async crossorigin="anonymous" data-clerk-publishable-key="pk_test_cXVpZXQtbW9vc2UtOTQ4OS5jbGVyay5hY2NvdW50cy5kZXYk" src="https://quiet-moose-9489.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+<script async crossorigin="anonymous" src="https://quiet-moose-9489.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+var CANAIS=[
+ {rot:"Luanda · pedidos, marcações e domicílio",num:"+244 933 625 363",tel:"+244933625363",wa:"244933625363"},
+ {rot:"Luanda · segundo número",num:"+244 926 846 287",tel:"+244926846287"},
+ {rot:"Portugal",num:"+351 927 948 323",tel:"+351927948323"}];
+var EMAIL="vidaplena640@gmail.com";
+var SERV={
+ "Clínica":[["Consulta médica","Avaliação e plano de tratamento"],["Exames e análises","Colheita e resultados acompanhados"],["Vacinação","Adultos e crianças, com cartão"],["Fisioterapia na clínica","Sessões de reabilitação"],["Nutricionismo","Alimentação com objetivo"],["Revisão e acompanhamento","Voltar a mostrar-se ao médico"],["Psicologia clínica","Sala reservada, cara a cara"]],
+ "Ao domicílio":[["Vacinação ao domicílio","Sem filas, sobretudo com crianças"],["Fisioterapia ao domicílio","Reabilitação onde a pessoa está"],["Enfermagem ao domicílio","Visita de enfermagem completa"],["Pensos e feridas","Tratamento e troca de penso"],["Injeções e medicação","Aplicação com receita"],["Colheita para análises","Sangue colhido em casa"],["Tensão e glicemia","Controlo regular em casa"],["Acompanhamento de idosos","Presença e cuidados de rotina"],["Cuidados pós-operatórios","Depois da alta do hospital"],["Psicologia ao domicílio","Quando sair não é opção"]],
+ "Online":[["Psicologia online","Videochamada, onde estiver"],["Teleconsulta médica","Falar com o médico sem sair de casa"],["Nutrição online","Plano e revisões à distância"],["Revisão de resultados","Perceber as análises, sem espera"]]};
+var ESTADOS=["Por confirmar","Confirmado","Feito","Cancelado"];
+var D={pedidos:[],contactos:[],off:{}};
+var view="painel",filtro="Todos",tpl=0,sel={},enviados={};
+var TPLS=[
+ ["Confirmar marcação","Olá {nome}, é a VidaPlena. A sua marcação de {servico} está confirmada{quando}. Se precisar de mudar o dia, responda aqui mesmo."],
+ ["Lembrete do dia","Olá {nome}, é a VidaPlena a lembrar: {servico}{quando}. Traga o cartão de vacinação ou os exames recentes, se os tiver."],
+ ["Vacina em atraso","Olá {nome}, é a VidaPlena. Vimos que a próxima dose já está na altura. Quer que marquemos na clínica ou vamos a casa?"],
+ ["Farmácia e entrega","Olá {nome}, é a VidaPlena. A farmácia entrega em Luanda por 1.500 Kz — grátis a partir de 30.000 Kz. Diga-nos o que precisa e confirmamos a hora antes de sair."],
+ ["Apresentar um serviço","Olá {nome}, é a VidaPlena. Já fazemos {servico}. Quer que lhe explique como funciona e marquemos?"],
+ ["Mensagem livre","Olá {nome}, é a VidaPlena. "]];
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(p){var d=String(p||"").replace(/\D/g,"");if(d.length===9&&d[0]==="9")d="244"+d;if(d.indexOf("00244")===0)d=d.slice(2);return d}
+function waLink(num,txt){return "https://wa.me/"+norm(num)+"?text="+encodeURIComponent(txt)}
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on")},2600)}
+function servicosAtivos(){var a=0,t=0;Object.keys(SERV).forEach(function(g){SERV[g].forEach(function(s){t++;if(!D.off[s[0]])a++})});return[a,t]}
+function hoje(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtData(d){if(!d)return"";var p=d.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+
+/* ===== Clerk: quem entra · Supabase: so leitura dos pedidos ===== */
+var SB_URL="https://gocgnbbtkvfgsrggcxgk.supabase.co";
+var SB_KEY="sb_publishable_5EbCIeCJYS8ej58OL4pq4Q_qMSry4qW";
+var ADMINS=["vidaplena640@gmail.com","vladimiro.prata2vlad@gmail.com"];
+/* Português pt-PT do @clerk/localizations, reduzido ao login e registo. */
+var CLERK_PT_PT={"locale":"pt-PT","backButton":"Voltar","dates":{"lastDay":"Ontem às {{ date | timeString('pt-PT') }}","next6Days":"{{ date | weekday('pt-PT','long') }} às {{ date | timeString('pt-PT') }}","nextDay":"Amanhã às {{ date | timeString('pt-PT') }}","numeric":"{{ date | numeric('pt-PT') }}","previous6Days":"Último {{ date | weekday('pt-PT','long') }} às {{ date | timeString('pt-PT') }}","sameDay":"Hoje às {{ date | timeString('pt-PT') }}"},"dividerText":"ou","footerActionLink__alternativePhoneCodeProvider":"Enviar código por SMS em alternativa","footerActionLink__useAnotherMethod":"Utilize outro método","footerPageLink__help":"Ajuda","footerPageLink__privacy":"Privacidade","footerPageLink__terms":"Termos de utilização","formButtonPrimary":"Continuar","formButtonPrimary__verify":"Verificar","formFieldAction__forgotPassword":"Esqueceu a senha?","formFieldAction__hidePassword":"Ocultar palavra-passe","formFieldAction__showPassword":"Mostrar palavra-passe","formFieldError__matchingPasswords":"As palavras-passe coincidem.","formFieldError__notMatchingPasswords":"As palavras-passe não coincidem.","formFieldError__verificationLinkExpired":"A ligação de verificação expirou. Solicite uma nova ligação.","formFieldHintText__optional":"Opcional","formFieldHintText__slug":"Um slug é um identificador legível por humanos que tem de ser único. É frequentemente utilizado em URLs.","formFieldInputPlaceholder__apiKeyDescription":"Explique por que motivo está a gerar esta chave","formFieldInputPlaceholder__apiKeyExpirationDate":"Selecionar data","formFieldInputPlaceholder__apiKeyName":"Introduza o nome da sua chave secreta","formFieldInputPlaceholder__backupCode":"Insira o código de backup","formFieldInputPlaceholder__confirmDeletionUserAccount":"Eliminar conta","formFieldInputPlaceholder__emailAddress":"email@exemplo.com","formFieldInputPlaceholder__emailAddress_username":"Insira o seu e-mail ou nome de utilizador","formFieldInputPlaceholder__emailAddresses":"Insira um ou mais endereços de e-mail separados por espaços ou vírgulas","formFieldInputPlaceholder__firstName":"Insira o seu primeiro nome","formFieldInputPlaceholder__lastName":"Insira o seu apelido","formFieldInputPlaceholder__organizationDomain":"Insira o domínio da organização","formFieldInputPlaceholder__organizationDomainEmailAddress":"Insira o endereço de e-mail do domínio da organização","formFieldInputPlaceholder__organizationName":"Insira o nome da organização","formFieldInputPlaceholder__organizationSlug":"Insira o identificador da organização (slug)","formFieldInputPlaceholder__password":"A sua senha","formFieldInputPlaceholder__phoneNumber":"Insira o seu número de telemóvel","formFieldInputPlaceholder__username":"Insira o seu nome de utilizador","formFieldInput__emailAddress_format":"Formato de exemplo: nome@exemplo.com","formFieldLabel__apiKey":"Chave de API","formFieldLabel__apiKeyDescription":"Descrição","formFieldLabel__apiKeyExpiration":"Expiração","formFieldLabel__apiKeyName":"Nome da chave secreta","formFieldLabel__automaticInvitations":"Ativar convites automáticos para este domínio","formFieldLabel__backupCode":"Código de backup","formFieldLabel__confirmDeletion":"Confirmar exclusão","formFieldLabel__confirmPassword":"Confirmar palavra-passe","formFieldLabel__currentPassword":"Palavra-passe atual","formFieldLabel__emailAddress":"Email","formFieldLabel__emailAddress_username":"E-mail ou nome de utilizador","formFieldLabel__emailAddresses":"Endereços de e-mail","formFieldLabel__firstName":"Nome","formFieldLabel__lastName":"Apelido","formFieldLabel__newPassword":"Nova palavra-passe","formFieldLabel__organizationDomain":"Domínio","formFieldLabel__organizationDomainDeletePending":"Eliminar convites e sugestões pendentes","formFieldLabel__organizationDomainEmailAddress":"Endereço de e-mail de verificação","formFieldLabel__organizationDomainEmailAddressDescription":"Endereço de e-mail para receber um código e verificar este domínio","formFieldLabel__organizationName":"Nome da organização","formFieldLabel__organizationSlug":"Slug do URL","formFieldLabel__passkeyName":"Nome da chave de acesso","formFieldLabel__password":"Senha","formFieldLabel__phoneNumber":"Telemóvel","formFieldLabel__role":"Função","formFieldLabel__signOutOfOtherSessions":"Terminar sessão em todos os outros dispositivos","formFieldLabel__username":"Nome de utilizador","lastAuthenticationStrategy":"Último uso","maintenanceMode":"Modo de Manutenção","reverification":{"alternativeMethods":{"actionLink":"Obter ajuda","actionText":"Não tem nenhum destes métodos?","blockButton__backupCode":"Utilizar um código de recuperação","blockButton__emailCode":"Código por e-mail para {{identifier}}","blockButton__passkey":"Utilizar a sua chave de acesso","blockButton__password":"Continuar com a sua palavra-passe","blockButton__phoneCode":"Enviar código SMS para {{identifier}}","blockButton__totp":"Utilizar a sua aplicação autenticadora","getHelp":{"blockButton__emailSupport":"Enviar e-mail ao suporte","content":"Se tiver dificuldades em verificar a sua conta, envie-nos um e-mail e faremos o possível para restaurar o acesso com a maior brevidade.","title":"Obter ajuda"},"subtitle":"Está com dificuldades? Pode utilizar qualquer um destes métodos para verificação.","title":"Utilizar outro método"},"backupCodeMfa":{"subtitle":"Introduza o código de recuperação que recebeu ao configurar a autenticação em duas etapas","title":"Introduza um código de recuperação"},"emailCode":{"formTitle":"Código de verificação","resendButton":"Não recebeu um código? Reenviar","subtitle":"Introduza o código enviado para o seu e-mail para continuar","title":"Verificação necessária"},"noAvailableMethods":{"message":"Não é possível prosseguir com a verificação. Não existe um fator de autenticação adequado configurado.","subtitle":"Ocorreu um erro","title":"Não é possível verificar a sua conta"},"passkey":{"blockButton__passkey":"Utilizar a sua chave de acesso","subtitle":"A utilização da sua chave de acesso confirma a sua identidade. O dispositivo pode pedir a sua impressão digital, rosto ou bloqueio de ecrã.","title":"Utilizar a sua chave de acesso"},"passkeyMfa":{},"password":{"actionLink":"Utilizar outro método","subtitle":"Introduza a sua palavra-passe atual para continuar","title":"Verificação necessária"},"passwordCompromised":{},"passwordPwned":{},"phoneCode":{"formTitle":"Código de verificação","resendButton":"Não recebeu um código? Reenviar","subtitle":"Introduza o código enviado para o seu telemóvel para continuar","title":"Verificação necessária"},"phoneCodeMfa":{"formTitle":"Código de verificação","resendButton":"Não recebeu um código? Reenviar","subtitle":"Introduza o código enviado para o seu telemóvel para continuar","title":"Verificação necessária"},"resetPassword":{},"resetPasswordAlternativeMethods":{},"resetPasswordCode":{},"totpMfa":{"formTitle":"Código de verificação","subtitle":"Introduza o código gerado pela sua aplicação autenticadora para continuar","title":"Verificação necessária"}},"signIn":{"accountSwitcher":{"action__addAccount":"Adicionar conta","action__signOutAll":"Terminar sessão de todas as contas","subtitle":"Selecione a conta com a qual pretende continuar.","title":"Escolher uma conta"},"alternativeMethods":{"actionLink":"Ajuda","actionText":"Não tem nenhum destes métodos?","blockButton__backupCode":"Utilize um código de backup","blockButton__emailCode":"Enviar código para {{identifier}}","blockButton__emailLink":"Enviar ligação para {{identifier}}","blockButton__passkey":"Utilizar chave de acesso","blockButton__password":"Iniciar sessão com palavra-passe","blockButton__phoneCode":"Enviar código para {{identifier}}","blockButton__totp":"Utilize o seu autenticador","getHelp":{"blockButton__emailSupport":"E-mail de suporte","content":"Se estiver com dificuldades para entrar na sua conta, envie-nos um e-mail e iremos ajudar-te a restaurar o acesso o mais rápido possível.","title":"Ajuda"},"subtitle":"Está com dificuldades? Pode utilizar qualquer um destes métodos para iniciar sessão.","title":"Utilize outro método"},"alternativePhoneCodeProvider":{"formTitle":"Código de verificação","resendButton":"Não recebeu um código? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o {{provider}}"},"backupCodeMfa":{"subtitle":"para continuar em {{applicationName}}","title":"Insira um código de backup"},"emailCode":{"formTitle":"Código de verificação","resendButton":"Reenviar código","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail"},"emailCodeMfa":{"formTitle":"Verifique o seu e-mail","resendButton":"Não recebeu um código? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail"},"emailLink":{"clientMismatch":{"subtitle":"O cliente não corresponde ao esperado. Tente novamente.","title":"Esta ligação de verificação é inválida neste dispositivo"},"expired":{"subtitle":"Retorne para a aba original para continuar","title":"Esta ligação de verificação expirou"},"failed":{"subtitle":"Retorne para a aba original para continuar","title":"Esta ligação de verificação é inválida"},"formSubtitle":"Utilize a ligação enviada para o seu e-mail","formTitle":"Link de verificação","loading":{"subtitle":"Será redirecionado em breve","title":"A iniciar sessão..."},"resendButton":"Não recebeu uma ligação? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail","unusedTab":{"title":"Já pode fechar esta aba"},"verified":{"subtitle":"Será redirecionado em breve","title":"Sessão iniciada com sucesso"},"verifiedSwitchTab":{"subtitle":"Regresse ao separador original para continuar","subtitleNewTab":"Regresse ao novo separador que foi aberto para continuar","titleNewTab":"Sessão iniciada noutro separador"},"verifiedTransferable":{}},"emailLinkMfa":{"formSubtitle":"Utilize a ligação de verificação enviada para o seu e-mail","resendButton":"Não recebeu a ligação? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail"},"enterpriseConnections":{"subtitle":"Selecione a conta empresarial com a qual pretende continuar.","title":"Escolha a sua conta empresarial"},"enterpriseSSO":{},"forgotPassword":{"formTitle":"Código de redefinição de palavra-passe","resendButton":"Não recebeu um código? Reenviar","subtitle":"para redefinir a sua palavra-passe","subtitle_email":"Primeiro, introduza o código enviado para o seu endereço de e-mail","subtitle_phone":"Primeiro, introduza o código enviado para o seu telemóvel","title":"Redefinir palavra-passe"},"forgotPasswordAlternativeMethods":{"blockButton__resetPassword":"Repor a palavra-passe","label__alternativeMethods":"Ou inicie sessão com outro método.","title":"Esqueceu-se da palavra-passe?"},"newDeviceVerificationNotice":"Está a iniciar sessão a partir de um novo dispositivo. Estamos a solicitar verificação para manter a sua conta segura.","noAvailableMethods":{"message":"Não foi possível iniciar sessão. Não existe qualquer método de autenticação disponível.","subtitle":"Ocorreu um erro","title":"Não foi possível iniciar sessão"},"passkey":{"subtitle":"Utilize a sua chave de acesso para autenticação.","title":"Autenticação com Chave de Acesso"},"passkeyMfa":{},"password":{"actionLink":"Utilize outro método","subtitle":"para continuar em {{applicationName}}","title":"Insira a sua palavra-passe"},"passwordCompromised":{"title":"Palavra-passe comprometida"},"passwordPwned":{"title":"Este password foi comprometido em uma violação de dados. Escolha outro por motivos de segurança."},"passwordUntrusted":{"title":"Palavra-passe não fiável"},"phoneCode":{"formTitle":"Código de verificação","resendButton":"Reenviar código","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu telemóvel"},"phoneCodeMfa":{"formTitle":"Código de verificação","resendButton":"Reenviar código","subtitle":"Insira o código enviado para o seu número de telemóvel","title":"Verifique o seu telemóvel"},"protectCheck":{},"resetPassword":{"formButtonPrimary":"Repor Palavra-passe","requiredMessage":"Por motivos de segurança, é necessário redefinir a sua palavra-passe.","successMessage":"A sua palavra-passe foi alterada com sucesso. A iniciar sessão, aguarde um momento.","title":"Repor Palavra-passe"},"resetPasswordMfa":{"detailsLabel":"Precisamos verificar a sua identidade antes de redefinir a palavra-passe."},"ssoBypass":{"code":{}},"start":{"actionLink":"Registar-se","actionLink__join_waitlist":"Juntar-se à lista de espera","actionLink__use_email":"Usar e-mail","actionLink__use_email_username":"Usar e-mail ou nome de utilizador","actionLink__use_passkey":"Usar chave de acesso","actionLink__use_phone":"Usar telemóvel","actionLink__use_username":"Usar nome de utilizador","actionText":"Não tem conta?","actionText__join_waitlist":"Ainda não tem uma conta? Junte-se à lista de espera.","alternativePhoneCodeProvider":{"actionLink":"Utilizar outro método","label":"Número de telemóvel {{provider}}","subtitle":"Introduza o seu número de telemóvel para receber um código de verificação no {{provider}}.","title":"Inicie sessão em {{applicationName}} com {{provider}}"},"subtitle":"Use a conta da equipa para continuar.","subtitleCombined":"Use a conta da equipa para continuar.","title":"Entrar na Vida Plena","titleCombined":"Continuar em {{applicationName}}"},"totpMfa":{"formTitle":"Código de verificação","subtitle":"Insira o código de verificação enviado para o seu dispositivo.","title":"Verificação de duas etapas"},"web3Solana":{"subtitle":"Selecione uma carteira abaixo para iniciar sessão","title":"Iniciar sessão com Solana"}},"signInEnterPasswordTitle":"Insira a sua palavra-passe","signUp":{"alternativePhoneCodeProvider":{"resendButton":"Não recebeu um código? Reenviar","subtitle":"Introduza o código de verificação enviado para o seu {{provider}}","title":"Verifique o seu {{provider}}"},"continue":{"actionLink":"Entrar","actionText":"Já possui uma conta?","subtitle":"para continuar em {{applicationName}}","title":"Preencha os campos ausentes"},"emailCode":{"formSubtitle":"Introduza o código enviado para o seu e-mail","formTitle":"Código de verificação","resendButton":"Não recebeu o código? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail"},"emailLink":{"clientMismatch":{"subtitle":"Parece que houve um erro com a sua sessão. Tente novamente.","title":"Erro de sessão"},"formSubtitle":"Utilize a ligação enviada para o seu e-mail","formTitle":"Link de verificação","loading":{"title":"A registar..."},"resendButton":"Reenviar ligação","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu e-mail","verified":{"title":"Registo realizado com sucesso"},"verifiedSwitchTab":{"subtitle":"Volte para a nova aba que foi aberta para continuar","subtitleNewTab":"Volte para a aba anterior para continuar","title":"E-mail verificado com sucesso"}},"enterpriseConnections":{"subtitle":"Selecione a conta empresarial com a qual pretende continuar.","title":"Escolha a sua conta empresarial"},"legalConsent":{"checkbox":{"label__onlyPrivacyPolicy":"Aceito a Política de Privacidade","label__onlyTermsOfService":"Aceito os Termos de Serviço","label__termsOfServiceAndPrivacyPolicy":"Aceito os {{ termsOfServiceLink || link(\"Termos de Serviço\") }} e a {{ privacyPolicyLink || link(\"Política de Privacidade\") }}"},"continue":{"subtitle":"Ao continuar, concorda com os termos acima.","title":"Continuar"}},"phoneCode":{"formSubtitle":"Introduza o código enviado para o seu telemóvel","formTitle":"Código de verificação","resendButton":"Não recebeu o código? Reenviar","subtitle":"para continuar em {{applicationName}}","title":"Verifique o seu telemóvel"},"protectCheck":{},"restrictedAccess":{"actionLink":"Contactar suporte","actionText":"Precisa de ajuda?","blockButton__emailSupport":"Enviar e-mail para suporte","blockButton__joinWaitlist":"Junte-se à lista de espera","subtitle":"O seu acesso está restrito. Para mais informações, entre em contacto connosco.","subtitleWaitlist":"Estamos a aguardar a sua entrada na lista de espera. Agradecemos pela paciência.","title":"Acesso Restrito"},"start":{"actionLink":"Entrar","actionLink__use_email":"Usar e-mail","actionLink__use_phone":"Usar telemóvel","actionText":"Já tem uma conta?","alternativePhoneCodeProvider":{"actionLink":"Utilizar outro método","label":"Número de telemóvel {{provider}}","subtitle":"Introduza o seu número de telemóvel para receber um código de verificação no {{provider}}.","title":"Registe-se em {{applicationName}} com {{provider}}"},"subtitle":"Só com um dos emails autorizados.","subtitleCombined":"Só com um dos emails autorizados.","title":"Criar conta da equipa","titleCombined":"Criar a sua conta"},"web3Solana":{"subtitle":"Selecione uma carteira abaixo para se registar","title":"Registar-se com Solana"}},"socialButtonsBlockButton":"Continuar com {{provider|titleize}}","socialButtonsBlockButtonManyInView":"Continuar com {{provider|titleize}}","taskResetPassword":{"formButtonPrimary":"Repor palavra-passe","signOut":{"actionLink":"Terminar sessão","actionText":"Sessão iniciada como {{identifier}}"},"subtitle":"A sua conta requer uma nova palavra-passe antes de poder continuar","title":"Reponha a sua palavra-passe"},"taskSetupMfa":{"badge":"Configuração da verificação em duas etapas","signOut":{"actionLink":"Terminar sessão","actionText":"Sessão iniciada como {{identifier}}"},"smsCode":{"addPhone":{"formButtonPrimary":"Continuar","infoText":"Será enviada uma mensagem de texto com um código de verificação para este número de telemóvel. Podem aplicar-se custos de mensagens e dados."},"addPhoneNumber":"Adicionar número de telemóvel","cancel":"Cancelar","subtitle":"Escolha o número de telemóvel que pretende utilizar para a verificação em duas etapas por código SMS","success":{"finishButton":"Continuar","message1":"A verificação em duas etapas está agora ativada. Ao iniciar sessão, terá de introduzir um código de verificação enviado para este número de telemóvel como passo adicional.","message2":"Guarde estes códigos de recuperação num local seguro. Se perder o acesso ao seu dispositivo de autenticação, poderá utilizá-los para iniciar sessão.","title":"Verificação por código SMS ativada"},"title":"Adicionar verificação por código SMS","verifyPhone":{"formButtonPrimary":"Continuar","formTitle":"Código de verificação","resendButton":"Não recebeu um código? Reenviar","subtitle":"Introduza o código de verificação enviado para","title":"Verifique o seu número de telemóvel"}},"start":{"methodSelection":{"phoneCode":"Código SMS","totp":"Aplicação autenticadora"},"subtitle":"Escolha o método que prefere utilizar para proteger a sua conta com uma camada extra de segurança","title":"Configurar a verificação em duas etapas"},"totpCode":{"addAuthenticatorApp":{"buttonAbleToScan__nonPrimary":"Ler código QR em alternativa","buttonUnableToScan__nonPrimary":"Não consegue ler o código QR?","formButtonPrimary":"Continuar","formButtonReset":"Cancelar","infoText__ableToScan":"Configure um novo método de início de sessão na sua aplicação autenticadora e leia o seguinte código QR para o associar à sua conta.","infoText__unableToScan":"Configure um novo método de início de sessão no seu autenticador e introduza a chave indicada abaixo.","inputLabel__unableToScan1":"Certifique-se de que as palavras-passe baseadas no tempo ou de utilização única estão ativadas e, em seguida, conclua a associação da sua conta."},"success":{"finishButton":"Continuar","message1":"A verificação em duas etapas está agora ativada. Ao iniciar sessão, terá de introduzir um código de verificação desta aplicação autenticadora como passo adicional.","message2":"Guarde estes códigos de recuperação num local seguro. Se perder o acesso ao seu dispositivo de autenticação, poderá utilizá-los para iniciar sessão.","title":"Verificação por aplicação autenticadora ativada"},"title":"Adicionar aplicação autenticadora","verifyTotp":{"formButtonPrimary":"Continuar","formButtonReset":"Cancelar","formTitle":"Código de verificação","subtitle":"Introduza o código de verificação gerado pela sua aplicação autenticadora","title":"Adicionar aplicação autenticadora"}}},"unstable__errors":{"already_a_member_in_organization":"Já é membro nesta organização.","avatar_file_size_exceeded":"O tamanho do ficheiro excede o limite máximo de 10 MB. Por favor, escolha um ficheiro mais pequeno.","avatar_file_type_invalid":"Tipo de ficheiro não suportado. Por favor, carregue uma imagem JPG, PNG, GIF ou WEBP.","captcha_invalid":"Não foi possível concluir o registo devido a falhas nas validações de segurança. Atualize a página para tentar novamente ou contacte o suporte para obter ajuda adicional.","captcha_unavailable":"Não foi possível concluir o registo devido a uma falha na validação de bot. Atualize a página para tentar novamente ou contacte o suporte para obter ajuda adicional.","form_code_incorrect":"Código incorreto.","form_email_address_blocked":"Não são suportados serviços de e-mail temporários. Utilize o seu endereço de e-mail habitual para criar uma conta.","form_identifier_exists__email_address":"O endereço de e-mail já está em uso.","form_identifier_exists__phone_number":"O número de telemóvel já está em uso.","form_identifier_exists__username":"O nome de utilizador já está em uso.","form_identifier_not_found":"Não foi possível encontrar uma conta com esses dados.","form_new_password_matches_current":"A nova palavra-passe não pode ser igual à palavra-passe atual.","form_param_format_invalid":"Formato de parâmetro inválido.","form_param_format_invalid__email_address":"O endereço de e-mail deve ser válido.","form_param_format_invalid__phone_number":"O número de telemóvel deve ser válido.","form_param_max_length_exceeded__first_name":"O primeiro nome não deve exceder 256 caracteres.","form_param_max_length_exceeded__last_name":"O apelido não deve exceder 256 caracteres.","form_param_max_length_exceeded__name":"O nome não deve exceder 256 caracteres.","form_param_nil":"Parâmetro não pode ser nulo.","form_param_type_invalid":"Tipo de parâmetro inválido.","form_param_type_invalid__email_address":"O endereço de e-mail tem um tipo inválido.","form_param_type_invalid__phone_number":"O número de telemóvel tem um tipo inválido.","form_param_value_invalid":"Valor de parâmetro inválido.","form_password_compromised__sign_in":"Esta palavra-passe foi comprometida numa violação de dados. Escolha outra para continuar.","form_password_incorrect":"Palavra-passe incorreta.","form_password_length_too_short":"A palavra-passe é muito curta.","form_password_not_strong_enough":"A sua palavra-passe não é forte o suficiente.","form_password_or_identifier_incorrect":"A palavra-passe ou o endereço de e-mail está incorreto. Tente novamente ou utilize outro método.","form_password_pwned":"Esta palavra-passe foi encontrada como parte de uma violação e não pode ser usada, por favor, tente outra palavra-passe.","form_password_pwned__sign_in":"Esta palavra-passe foi encontrada como parte de uma violação e não pode ser utilizada para iniciar sessão. Escolha outra.","form_password_size_in_bytes_exceeded":"A sua palavra-passe excedeu o número máximo de bytes permitidos, por favor, encurte-a ou remova alguns caracteres especiais.","form_password_untrusted__sign_in":"Esta palavra-passe não é considerada segura. Escolha outra para continuar.","form_password_validation_failed":"Falha na validação da palavra-passe.","form_username_invalid_character":"O nome de utilizador contém caracteres inválidos.","form_username_invalid_length":"O nome de utilizador deve ter entre 3 e 50 caracteres.","form_username_needs_non_number_char":"O seu nome de utilizador deve conter pelo menos um carácter não numérico.","identification_deletion_failed":"Não pode eliminar o seu último identificador.","not_allowed_access":"O endereço de e-mail ou número de telemóvel não é permitido para registo. Isto pode dever-se à utilização de '+', '=', '#' ou '.' no endereço de e-mail, ao uso de um domínio associado a um serviço de e-mail temporário ou a uma exclusão explícita.","organization_domain_blocked":"Este domínio organizacional está bloqueado.","organization_domain_common":"Este domínio é demasiado comum para ser utilizado numa organização.","organization_domain_exists_for_enterprise_connection":"Este domínio já existe para uma ligação empresarial.","organization_membership_quota_exceeded":"Atingiu o limite de associações a organizações, incluindo convites pendentes.","organization_minimum_permissions_needed":"Não dispõe das permissões mínimas necessárias para executar esta ação.","organization_not_found_or_unauthorized":"Já não é membro desta organização. Escolha outra ou crie uma nova.","organization_not_found_or_unauthorized_with_create_organization_disabled":"Já não é membro desta organização. Escolha outra.","passkey_already_exists":"Já existe uma chave de acesso registada neste dispositivo.","passkey_not_supported":"As chaves de acesso não são suportadas neste dispositivo.","passkey_pa_not_supported":"As chaves de acesso não são suportadas neste autenticador de plataforma.","passkey_registration_cancelled":"O registo da chave de acesso foi cancelado ou expirou.","passkey_retrieval_cancelled":"A verificação da chave de acesso foi cancelada ou expirou.","passwordComplexity":{"maximumLength":"menos de {{length}} caracteres","minimumLength":"{{length}} ou mais caracteres","requireLowercase":"uma letra minúscula","requireNumbers":"um número","requireSpecialCharacter":"um carácter especial","requireUppercase":"uma letra maiúscula","sentencePrefix":"A sua palavra-passe deve conter"},"password_confirmation_attempt_remaining":"Palavra-passe incorreta. Tem mais 1 tentativa.","password_confirmation_attempts_remaining":"Palavra-passe incorreta. Tem mais {{remainingAttempts}} tentativas.","password_confirmation_session_ended":"A sua sessão terminou porque atingiu o limite de tentativas de confirmação da palavra-passe. A sua conta está bloqueada. Contacte o suporte para a desbloquear.","phone_number_exists":"Este número de telemóvel já está em uso. Por favor, tente outro.","session_exists":"Já está conectado.","web3_missing_identifier":"Falta um identificador Web3. Tente novamente.","web3_signature_request_rejected":"Rejeitou o pedido de assinatura. Tente novamente para continuar.","web3_solana_signature_generation_failed":"Ocorreu um erro ao gerar a assinatura. Tente novamente para continuar.","zxcvbn":{"couldBeStronger":"A sua palavra-passe funciona, mas poderia ser mais forte. Tente adicionar mais caracteres.","goodPassword":"A sua palavra-passe cumpre todos os requisitos necessários.","notEnough":"A sua palavra-passe não é forte o suficiente.","suggestions":{"allUppercase":"Utilize apenas algumas letras maiúsculas, não todas.","anotherWord":"Adicione palavras menos comuns.","associatedYears":"Evite anos associados a si.","capitalization":"Utilize letras maiúsculas além da primeira letra.","dates":"Evite datas e anos associados a si.","l33t":"Evite substituições previsíveis de letras, como '@' por 'a'.","longerKeyboardPattern":"Utilize padrões de teclado mais longos e altere várias vezes a direção da escrita.","noNeed":"Pode criar palavras-passe fortes sem utilizar símbolos, números ou letras maiúsculas.","pwned":"Se usar esta palavra-passe noutro lugar, deve mudá-la.","recentYears":"Evite anos recentes.","repeated":"Evite palavras e caracteres repetidos.","reverseWords":"Evite utilizar palavras comuns escritas de \"trás para frente\".","sequences":"Evite sequências comuns de caracteres.","useWords":"Utilize várias palavras, mas evite expressões comuns."},"warnings":{"common":"Esta é uma palavra-passe frequentemente utilizada.","commonNames":"Nomes e apelidos comuns são fáceis de adivinhar.","dates":"Datas são fáceis de adivinhar.","extendedRepeat":"Padrões de caracteres repetidos, como \"abcabcabc\" são fáceis de adivinhar.","keyPattern":"Padrões curtos de teclado são fáceis de adivinhar.","namesByThemselves":"Nomes ou apelidos são fáceis de adivinhar.","pwned":"A sua palavra-passe foi exposta numa violação de dados na Internet.","recentYears":"Anos recentes são fáceis de adivinhar.","sequences":"Sequências comuns de caracteres, como \"abc\" são fáceis de adivinhar.","similarToCommon":"Esta é semelhante a uma palavra-passe frequentemente utilizada.","simpleRepeat":"Caracteres repetidos, como \"aaa\" são fáceis de adivinhar.","straightRow":"Letras que vêm em sequência no teclado são fáceis de adivinhar.","topHundred":"Esta é uma palavra-passe usada frequentemente.","topTen":"Esta é uma palavra-passe muito usada.","userInputs":"Não deve conter quaisquer dados pessoais ou relacionados com a página.","wordByItself":"Palavras simples são fáceis de adivinhar."}}}};
+function tokenClerk(){return (window.Clerk&&window.Clerk.session)?window.Clerk.session.getToken():Promise.resolve(null)}
+var sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY,{accessToken:tokenClerk}):null;
+var utilizador=null,REM=[],sbErro="",sbAviso="",aCarregar=false,sbAssinatura="",clerkPronto=false,modoGate=(new URLSearchParams(window.location.search).get("modo")==="criar"?"up":"in"),pollTimer=null;
+function pick(o,ks){for(var i=0;i<ks.length;i++){var v=o[ks[i]];if(v!==undefined&&v!==null&&v!=="")return v}return ""}
+function normEstado(e){var t=String(e||"").toLowerCase();
+ if(/confirm/.test(t)&&!/por|pend|novo/.test(t))return "Confirmado";
+ if(/feito|conclu|entreg|realiz|done/.test(t))return "Feito";
+ if(/cancel|recus/.test(t))return "Cancelado";
+ return "Por confirmar"}
+function mapPedido(r){
+ var d=(r.dados&&typeof r.dados==="object")?Object.assign({},r.dados,r):(r.payload&&typeof r.payload==="object")?Object.assign({},r.payload,r):r;
+ var data=String(pick(d,["data","data_preferida","data_marcacao","dia","date","quando"])||"");
+ var hora=String(pick(d,["hora","hora_preferida","time"])||"");
+ if(/^\d{4}-\d{2}-\d{2}T/.test(data)){if(!hora)hora=data.slice(11,16);data=data.slice(0,10)}
+ var itens=pick(d,["itens","produtos","carrinho"]);
+ var extra=[];
+ if(Array.isArray(itens))extra.push(itens.map(function(x){return typeof x==="string"?x:(x.nome||x.name||JSON.stringify(x))+(x.qtd||x.quantidade?" x"+(x.qtd||x.quantidade):"")}).join(", "));
+ else if(itens)extra.push(String(itens));
+ [["tipo","Tipo"],["codigo","Código"],["total","Total"],["valor","Valor"],["bairro","Bairro"],["morada","Morada"],["endereco","Morada"],["idade","Idade"],["profissional","Profissional"],["vacina","Vacina"],["pagamento","Pagamento"],["entrega","Entrega"],["email","Email"],["origem","Origem"]].forEach(function(k){var v=d[k[0]];if(v!==undefined&&v!==null&&v!=="")extra.push(k[1]+": "+v)});
+ return {_id:r.id,_remoto:true,_cru:r,
+  nome:String(pick(d,["nome","name","cliente","utente","nome_cliente"])||"Sem nome"),
+  tel:String(pick(d,["telefone","tel","phone","whatsapp","telemovel","contacto","celular"])||""),
+  servico:String(pick(d,["servico","serviço","service","titulo","assunto","tipo"])||"Pedido do site"),
+  data:/^\d{4}-\d{2}-\d{2}/.test(data)?data.slice(0,10):"",
+  hora:hora?String(hora).slice(0,5):"",
+  estado:normEstado(pick(d,["estado","status","situacao"])),
+  notas:[pick(d,["notas","nota","mensagem","detalhes","descricao","observacoes","sintomas","message"])].concat(extra).filter(Boolean).join(" · "),
+  criado:String(pick(d,["created_at","criado_em","createdAt","inserido_em"])||"")};
+}
+function allPedidos(){
+ var a=REM.map(function(p){p._k="r:"+p._id;return p});
+ D.pedidos.forEach(function(p,i){p._k="l:"+i;p._remoto=false;a.push(p)});
+ return a}
+function refresh(){
+ renderNav();
+ if(view!=="painel"&&view!=="pedidos"&&view!=="medicos"&&view!=="ligacao")return;
+ var guardado={},foco=document.activeElement&&document.activeElement.id;
+ ["pNome","pTel","pServ","pData","pHora","pEst","pNotas"].forEach(function(id){var e=document.getElementById(id);if(e)guardado[id]=e.value});
+ RENDER[view]();
+ Object.keys(guardado).forEach(function(id){var e=document.getElementById(id);if(e&&guardado[id])e.value=guardado[id]});
+ if(foco&&document.getElementById(foco))document.getElementById(foco).focus();
+}
+function carregarPedidos(silencioso){
+ if(!sb||!utilizador)return Promise.resolve();
+ aCarregar=true;
+ return sb.from("pedidos").select("*").order("created_at",{ascending:false}).limit(300).then(function(r){
+  if(r.error&&/created_at/.test(r.error.message||""))return sb.from("pedidos").select("*").limit(300);
+  return r;
+ }).then(function(r){
+  aCarregar=false;
+  if(r.error){sbErro="O Supabase recusou a leitura dos pedidos: "+r.error.message+". Esta ADM envia o token da sessão Clerk em cada leitura e nunca lê como anónima; falta o Supabase confiar nesse token (autenticação de terceiros do Clerk) e as regras (RLS) abrirem SELECT só às duas contas da equipa. Sem isso, os pedidos ficam fechados — que é o lado seguro.";sbAviso="";renderAuth();return}
+  var ass=JSON.stringify(r.data||[]);
+  sbErro="";
+  sbAviso=(r.data&&r.data.length)?"":"O Supabase devolveu 0 pedidos a esta sessão Clerk. Pode ser a fila mesmo vazia — mas também é exatamente o que as regras (RLS) fazem enquanto não reconhecerem o token do Clerk e a conta da equipa. Se sabe que o site já recebeu pedidos, falta essa ligação no Supabase; a ADM não contorna a RLS com leitura anónima.";
+  if(ass===sbAssinatura){renderAuth();return}
+  sbAssinatura=ass;
+  var antes=REM.length;
+  REM=(r.data||[]).map(mapPedido);
+  REM.sort(function(a,b){return String(b.criado).localeCompare(String(a.criado))});
+  REM.forEach(function(p){if(p.tel&&norm(p.tel).length>=9&&!D.contactos.some(function(c){return norm(c.tel)===norm(p.tel)}))D.contactos.push({nome:p.nome,tel:p.tel,tipo:"Cliente",consentiu:true})});
+  renderAuth();refresh();
+  if(!silencioso&&REM.length>antes&&antes)toast("Chegou um pedido novo do site.");
+ }).catch(function(e){aCarregar=false;sbErro="Sem ligação ao Supabase: "+(e&&e.message||e);renderAuth()});
+}
+function renderAuth(){
+ var el=$("#authbar");if(!el||!utilizador)return;
+ el.innerHTML='<div class="authbar"><div class="ok"><span class="dot"></span><div class="who"><b>'+esc(utilizador.nome||utilizador.email)+'</b><span>'+esc(utilizador.email)+' · sessão Clerk · '+REM.length+' pedido(s) lidos do Supabase · a lista atualiza-se a cada 30 segundos</span></div>'
+ +'<button class="btn sm ghost" id="sbRefresh">Atualizar pedidos</button><button class="btn sm ghost" id="clerkOut">Sair</button></div>'
+ +(!sb?'<div class="err">A biblioteca do Supabase não carregou do CDN, por isso os pedidos do site não se leem agora. Verifique a internet e recarregue — serviços, disparos e contactos continuam a trabalhar.</div>':"")
+ +(sbErro?'<div class="err">'+esc(sbErro)+'</div>':"")
+ +(!sbErro&&sbAviso?'<div class="warn2">'+esc(sbAviso)+'</div>':"")+'</div>';
+ $("#sbRefresh").onclick=function(){sbAssinatura="";carregarPedidos(true);toast("A ir buscar os pedidos ao Supabase…")};
+ $("#clerkOut").onclick=function(){window.Clerk.signOut()};
+}
+function emailDaEquipa(u){
+ if(!u)return "";
+ var lista=(u.emailAddresses||[]).map(function(e){return{email:String(e.emailAddress||"").toLowerCase(),ok:!e.verification||e.verification.status==="verified"}});
+ var hit=lista.filter(function(x){return x.ok&&ADMINS.indexOf(x.email)>=0})[0];
+ return hit?hit.email:"";
+}
+function mostrarGate(msgHTML){
+ utilizador=null;REM=[];sbAssinatura="";sbErro="";sbAviso="";
+ if(pollTimer){clearInterval(pollTimer);pollTimer=null}
+ $("#app").hidden=true;$("#gate").hidden=false;
+ $("#gateMsg").innerHTML=msgHTML||"";
+ if(clerkPronto)montarClerk();
+}
+function montarClerk(){
+ var box=$("#clerkBox");$("#gateTabs").hidden=false;
+ $("#tabIn").classList.toggle("on",modoGate==="in");
+ $("#tabUp").classList.toggle("on",modoGate==="up");
+ $("#gateTtl").textContent=modoGate==="in"?"Entrar na ADM":"Criar a conta da equipa";
+ try{window.Clerk.unmountSignIn(box)}catch(e){}
+ try{window.Clerk.unmountSignUp(box)}catch(e){}
+ box.innerHTML="";
+ var voltar=window.location.href.split("#")[0].split("?")[0];
+ var aparencia={variables:{colorPrimary:"#0e7c74",colorText:"#14272a",borderRadius:"10px",fontFamily:'"Public Sans",system-ui,sans-serif'},
+   elements:{rootBox:{width:"100%",maxWidth:"100%",minWidth:"0"},cardBox:{width:"100%",maxWidth:"100%",minWidth:"0",boxShadow:"none"},card:{boxShadow:"none",border:"1px solid #d7e1df",width:"100%",maxWidth:"100%",minWidth:"0"},alert:{maxWidth:"100%",overflowWrap:"anywhere"},alertText:{overflowWrap:"anywhere",wordBreak:"break-word"},formButtonPrimary:{minHeight:"46px"},socialButtonsBlockButton:{minHeight:"46px"}}};
+ if(modoGate==="in")window.Clerk.mountSignIn(box,{routing:"hash",fallbackRedirectUrl:voltar,signUpFallbackRedirectUrl:voltar,signUpUrl:voltar+"?modo=criar",appearance:aparencia});
+ else window.Clerk.mountSignUp(box,{routing:"hash",fallbackRedirectUrl:voltar,signInFallbackRedirectUrl:voltar,signInUrl:voltar+"?modo=entrar",appearance:aparencia});
+}
+function avaliarUtilizador(u){
+ if(!u){if(utilizador||!$("#app").hidden)mostrarGate("");return}
+ var email=emailDaEquipa(u);
+ if(!email){
+  var quem=(u.primaryEmailAddress&&u.primaryEmailAddress.emailAddress)||"essa conta";
+  utilizador=null;
+  window.Clerk.signOut().then(function(){
+   mostrarGate('<div class="gate-msg red"><b>Conta bloqueada.</b> '+esc(quem)+' não é da equipa da VidaPlena, por isso a sessão foi terminada. Esta ADM só abre para as contas autorizadas da equipa.</div>');
+  });
+  return;
+ }
+ if(utilizador&&utilizador.email===email)return;
+ utilizador={email:email,nome:u.fullName||u.firstName||""};
+ $("#gate").hidden=true;$("#app").hidden=false;
+ go(view||"painel");renderAuth();
+ carregarPedidos(true);carregarCandidaturas();
+ if(pollTimer)clearInterval(pollTimer);
+ pollTimer=setInterval(function(){if(utilizador&&!document.hidden){carregarPedidos(true);carregarCandidaturas()}},30000);
+ toast("Bem-vindo à ADM, "+(utilizador.nome||email)+".");
+}
+function versaoOk(v,minima){
+ var a=String(v||"").split(".").map(function(x){return parseInt(x,10)||0}),b=minima.split(".").map(Number);
+ for(var i=0;i<3;i++){if((a[i]||0)!==b[i])return (a[i]||0)>b[i]}return true;
+}
+function iniciarClerk(){
+ $("#tabIn").onclick=function(){modoGate="in";$("#gateMsg").innerHTML="";montarClerk()};
+ $("#tabUp").onclick=function(){modoGate="up";$("#gateMsg").innerHTML="";montarClerk()};
+ var tentativas=0;
+ (function espera(){
+  if(window.Clerk&&window.__internal_ClerkUICtor){
+   var voltar=window.location.href.split("#")[0].split("?")[0];
+   window.Clerk.load({ui:{ClerkUI:window.__internal_ClerkUICtor},localization:CLERK_PT_PT,
+    signInUrl:voltar+"?modo=entrar",signUpUrl:voltar+"?modo=criar",
+    signInFallbackRedirectUrl:voltar,signUpFallbackRedirectUrl:voltar}).then(function(){
+    document.documentElement.dataset.clerkVersion=window.Clerk.version||"";
+    document.documentElement.dataset.clerkUiVersion=window.Clerk.uiVersion||"";
+    if(!versaoOk(window.Clerk.version,"6.42.3"))throw new Error("ClerkJS "+(window.Clerk.version||"sem versão")+" é antigo; é preciso 6.42.3 ou mais recente.");
+    clerkPronto=true;
+    window.Clerk.addListener(function(estado){avaliarUtilizador(estado.user||null)});
+    if(window.Clerk.user)avaliarUtilizador(window.Clerk.user);else montarClerk();
+   }).catch(function(e){
+    $("#clerkBox").innerHTML='<div class="gate-msg red"><b>Não foi possível abrir o login.</b> '+esc(e&&e.message||e)+'</div><button class="btn" onclick="window.location.reload()">Tentar outra vez</button>';
+   });
+   return;
+  }
+  if(++tentativas>120){
+   $("#clerkBox").innerHTML='<div class="gate-msg red"><b>O login não carregou.</b> Verifique a internet e tente outra vez.</div><button class="btn" onclick="window.location.reload()">Tentar outra vez</button>';
+   return;
+  }
+  setTimeout(espera,150);
+ })();
+}
+var NAV=[["painel","Painel","M3 12l9-8 9 8M5 10v10h14V10"],["pedidos","Pedidos","M5 4h14v16H5zM9 9h6M9 13h6"],["medicos","Médicos","M12 4v16M4 12h16"],["servicos","Serviços","M12 5v14M5 12h14"],["disparos","Disparos","M22 2 11 13M22 2l-7 20-4-9-9-4z"],["contactos","Contactos","M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"],["ligacao","Ligação e dados","M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"]];
+var TITULOS={painel:["Painel","O dia da VidaPlena num olhar — pedidos, serviços e canais."],pedidos:["Pedidos","Marcações e pedidos que chegam pelo site e pelo WhatsApp."],medicos:["Médicos","Candidaturas, documentos privados, entrevistas e publicação na página principal."],servicos:["Serviços","Os mesmos do site do cliente. Desligue o que não está a ser prestado."],disparos:["Disparos","Confirmações, lembretes e avisos no WhatsApp, sem API Business."],contactos:["Contactos","Clientes e famílias, com consentimento registado."],ligacao:["Ligação e dados","Como esta ADM se liga ao site do cliente — e onde o trabalho fica guardado."]};
+function renderNav(){
+ var counts={medicos:(typeof candidaturas==="function"?candidaturas().filter(function(c){return c.estado==="Nova"}).length:0),pedidos:allPedidos().filter(function(p){return p.estado==="Por confirmar"}).length,contactos:D.contactos.length};
+ $("#nav").innerHTML=NAV.map(function(n){return '<button data-v="'+n[0]+'" class="'+(view===n[0]?"on":"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+n[2]+'"/></svg>'+n[1]+(counts[n[0]]?'<span class="n">'+counts[n[0]]+"</span>":"")+"</button>"}).join("");
+ document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){go(b.dataset.v)}});
+}
+function go(v){view=v;$("#ttl").textContent=TITULOS[v][0];$("#sub").textContent=TITULOS[v][1];
+ document.querySelectorAll("main section").forEach(function(s){s.classList.remove("on")});
+ $("#s-"+v).classList.add("on");renderNav();RENDER[v]();window.scrollTo(0,0)}
+function canaisHTML(){
+ return CANAIS.map(function(c){return '<div class="chan"><div><small>'+c.rot+'</small><b>'+c.num+'</b></div><div class="acts">'
+  +(c.wa?'<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+c.wa+'">WhatsApp</a>':"")
+  +'<a class="btn sm ghost" href="tel:'+c.tel+'">Ligar</a></div></div>'}).join("")
+  +'<div class="chan"><div><small>Email</small><b>'+EMAIL+'</b></div><div class="acts"><a class="btn sm ghost" href="mailto:'+EMAIL+'">Escrever</a></div></div>';
+}
+function tagEstado(e){if(ESTADOS.indexOf(e)<0)e="Por confirmar";return '<span class="tag '+(e==="Por confirmar"?"a":e==="Confirmado"?"g":e==="Cancelado"?"r":"n")+'">'+esc(e)+"</span>"}
+function fmtCriado(c){if(!c)return "";var d=new Date(c);if(isNaN(d))return "";return "chegou "+d.toLocaleDateString("pt-PT",{day:"numeric",month:"short"})+" às "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function pedidoRow(p){
+ var i=p._k;
+ var msg="Olá "+p.nome.split(" ")[0]+", é a VidaPlena. Sobre o seu pedido de "+p.servico.toLowerCase()+(p.data?" para "+fmtData(p.data)+(p.hora?" às "+p.hora:""):"")+": ";
+ return '<div class="row"><div class="who"><b>'+esc(p.nome)+'</b><span>'+esc(p.servico)+(p.data?" · "+esc(fmtData(p.data))+(p.hora?" · "+esc(p.hora):""):"")+(p.tel?" · "+esc(p.tel):"")+(p.criado?" · "+fmtCriado(p.criado):"")+(p.notas?" — "+esc(p.notas):"")+"</span></div>"
+ +(p._remoto?'<span class="tag site">Site</span>':'<span class="tag n">Manual</span>')+tagEstado(p.estado)
+ +'<div class="acts">'+(p.tel?'<a class="btn sm wa" target="_blank" rel="noopener" href="'+waLink(p.tel,msg)+'">WhatsApp</a><a class="btn sm ghost" href="tel:+'+norm(p.tel)+'">Ligar</a>':"")
+ +(p._remoto?'<span class="tag n" title="O Supabase está em modo de leitura nesta ADM">Só leitura</span>'
+   :(p.estado==="Por confirmar"?'<button class="btn sm" data-est="'+i+'|Confirmado">Confirmar</button>':p.estado==="Confirmado"?'<button class="btn sm" data-est="'+i+'|Feito">Feito</button>':"")
+   +(p.estado!=="Cancelado"&&p.estado!=="Feito"?'<button class="btn sm ghost" data-est="'+i+'|Cancelado">Cancelar</button>':"")
+   +'<button class="btn sm danger" data-delp="'+i+'">Apagar</button>')
+ +'</div></div>';
+}
+function bindPedidos(){
+ document.querySelectorAll("[data-est]").forEach(function(b){b.onclick=function(){
+  var p=b.dataset.est.split("|"),k=p[0],novo=p[1];
+  if(k.indexOf("l:")!==0)return;
+  D.pedidos[+k.slice(2)].estado=novo;RENDER[view]();renderNav();toast("Pedido marcado: "+novo);
+ }});
+ document.querySelectorAll("[data-delp]").forEach(function(b){b.onclick=function(){
+  var k=b.dataset.delp;
+  if(k.indexOf("l:")!==0)return;
+  D.pedidos.splice(+k.slice(2),1);RENDER[view]();renderNav();
+ }});
+}
+function optsServicos(){return Object.keys(SERV).map(function(g){return '<optgroup label="'+g+'">'+SERV[g].filter(function(s){return!D.off[s[0]]}).map(function(s){return"<option>"+s[0]+"</option>"}).join("")+"</optgroup>"}).join("")}
+var CAND=[],medFiltro="Todas";
+function candidaturas(){var a=[];
+ REM.forEach(function(p){var r=p._cru||{},d=r.dados||{};if(r.origem==="candidatura_medico"||d.tipo==="Candidatura de médico"){var c=d.candidatura||{};a.push({fonte:"pedidos",id:r.id,nome:c.nome||p.nome,especialidade:c.especialidade||"",cedula:c.cedula||"",email:c.email||r.email||"",telefone:c.telefone||p.tel||"",disponibilidade:c.disponibilidade||"",modalidades:c.modalidades||[],resumo:c.resumo||"",estado:c.estado||"Nova",publicar:!!c.publicar,entrevista:c.entrevista||"",notas:c.notas_adm||"",foto:c.foto_dados||"",docs:d.documentos||{},criado:p.criado,_cru:r})}});
+ CAND.forEach(function(c){a.push({fonte:"tabela",id:c.id,nome:c.nome,especialidade:c.especialidade,cedula:c.cedula,email:c.email,telefone:c.telefone,disponibilidade:c.disponibilidade,modalidades:c.modalidades||[],resumo:c.resumo,estado:c.estado||"Nova",publicar:!!c.publicar,entrevista:c.entrevista_em||"",notas:c.notas_adm||"",foto:c.foto_url||"",paths:{bi:c.bi_path,cartao:c.cartao_path,cv:c.cv_path},criado:c.created_at,_cru:c})});
+ return a.sort(function(x,y){return String(y.criado).localeCompare(String(x.criado))})}
+function carregarCandidaturas(){if(!sb||!utilizador)return Promise.resolve();
+ return sb.from("candidaturas_medicos").select("*").order("created_at",{ascending:false}).limit(300).then(function(r){CAND=r.error?[]:(r.data||[]);if(view==="medicos")RENDER.medicos();renderNav()}).catch(function(){CAND=[]})}
+function abrirDoc(c,tipo){
+ if(c.fonte==="tabela"){var path=c.paths&&c.paths[tipo];if(!path){toast("Documento não enviado.");return}
+  sb.storage.from("documentos-medicos").createSignedUrl(path,300).then(function(r){if(r.error||!r.data){toast("Não consegui abrir o documento privado.");return}window.open(r.data.signedUrl,"_blank","noopener")});return}
+ var d=c.docs&&c.docs[tipo];if(!d||!d.dados){toast("Documento não enviado.");return}
+ var w=window.open("","_blank");if(w){w.document.write('<title>'+esc(d.nome||tipo)+'</title><iframe src="'+d.dados+'" style="border:0;width:100%;height:100vh"></iframe>');w.document.close()}
+}
+function guardarCandidatura(c){
+ var estado=document.getElementById("med-est-"+c.id).value;
+ var entrevista=document.getElementById("med-ent-"+c.id).value;
+ var notas=document.getElementById("med-not-"+c.id).value;
+ var publicar=document.getElementById("med-pub-"+c.id).checked;
+ if(publicar&&estado!=="Aprovado"){toast("Só publique depois de marcar Aprovado.");return}
+ var pub={candidatura_id:String(c.id),nome:c.nome,especialidade:c.especialidade,resumo:c.resumo,modalidades:c.modalidades,foto_url:(c.foto&&c.foto.indexOf("data:")!==0?c.foto:null),publicar:publicar};
+ var p1;
+ if(c.fonte==="tabela"){p1=sb.from("candidaturas_medicos").update({estado:estado,publicar:publicar,entrevista_em:entrevista||null,notas_adm:notas}).eq("id",c.id)}
+ else{var dados=JSON.parse(JSON.stringify(c._cru.dados||{}));dados.candidatura=Object.assign({},dados.candidatura,{estado:estado,publicar:publicar,entrevista:entrevista,notas_adm:notas});
+  p1=sb.from("pedidos").update({estado:"pendente",dados:dados}).eq("id",c.id)}
+ p1.then(function(r){if(r.error)throw r.error;
+  return sb.from("medicos_publicos").upsert(pub,{onConflict:"candidatura_id"});
+ }).then(function(r){if(r&&r.error)throw r.error;toast(publicar?"Médico aprovado e publicado na página principal.":"Candidatura guardada.");sbAssinatura="";carregarPedidos(true);carregarCandidaturas()})
+ .catch(function(e){toast("Não guardou: "+(e.message||e)+" — confirme o SQL de médicos no Supabase.")});
+}
+function renderMedicos(){
+ var lista=candidaturas(),estados=["Todas","Nova","Em análise","Entrevista marcada","Aprovado","Rejeitado"];
+ var vis=lista.filter(function(c){return medFiltro==="Todas"||c.estado===medFiltro});
+ var h='<div class="note"><b>Candidaturas de médicos.</b> BI, cartão de médico e CV são privados e só abrem aqui, para a equipa autorizada. Só Aprovado + Publicar aparece em Profissionais na página principal.</div>';
+ h+='<div class="card"><h2>Filtrar por estado</h2><div class="field"><select id="medFiltro">'+estados.map(function(e){return '<option'+(e===medFiltro?" selected":"")+'>'+e+'</option>'}).join("")+'</select></div><p class="sub">'+vis.length+' candidatura(s) neste filtro · atualiza a cada 30 segundos.</p></div>';
+ if(!vis.length)h+='<div class="empty"><b>Nenhuma candidatura aqui.</b>Quando um médico enviar pela página nova, aparece nesta secção.</div>';
+ vis.forEach(function(c){
+  var tel=norm(c.telefone),msg="Olá "+c.nome.split(" ")[0]+", é a VidaPlena. Recebemos a sua candidatura de médico e queremos falar da entrevista. ";
+  h+='<div class="card"><h2>'+esc(c.nome)+'</h2><p class="sub"><b>'+esc(c.especialidade)+'</b> · cédula '+esc(c.cedula)+' · '+esc(c.estado)+(c.publicar?' · <b>publicado</b>':'')+(c.criado?' · '+fmtCriado(c.criado):'')+'</p>'
+  +'<p>'+esc(c.resumo)+'</p><p class="sub">Disponibilidade: '+esc(c.disponibilidade)+'<br>Modalidades: '+esc((c.modalidades||[]).join(", "))+'<br>'+esc(c.email)+' · '+esc(c.telefone)+'</p>'
+  +'<div class="acts" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">'
+  +'<button class="btn sm" data-doc="'+c.id+'|bi">Abrir BI privado</button><button class="btn sm" data-doc="'+c.id+'|cartao">Abrir cartão de médico</button><button class="btn sm ghost" data-doc="'+c.id+'|cv">Abrir CV</button>'
+  +(tel?'<a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent(msg)+'">WhatsApp entrevista</a>':'')
+  +'<a class="btn sm ghost" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent("VidaPlena · Entrevista de médico")+'">Email</a></div>'
+  +'<div class="grid"><div class="field"><label>Estado</label><select id="med-est-'+c.id+'">'+["Nova","Em análise","Entrevista marcada","Aprovado","Rejeitado"].map(function(e){return '<option'+(e===c.estado?" selected":"")+'>'+e+'</option>'}).join("")+'</select></div>'
+  +'<div class="field"><label>Data/hora da entrevista</label><input id="med-ent-'+c.id+'" type="datetime-local" value="'+esc(String(c.entrevista||"").slice(0,16))+'"></div>'
+  +'<div class="field"><label>Notas da equipa</label><input id="med-not-'+c.id+'" value="'+esc(c.notas||"")+'" placeholder="Notas internas, nunca públicas"></div>'
+  +'<div class="field"><label><input id="med-pub-'+c.id+'" type="checkbox" '+(c.publicar?"checked":"")+' style="width:auto"> Publicar na página principal</label></div></div>'
+  +'<button class="btn" data-save-med="'+c.id+'" style="margin-top:12px">Guardar estado / publicar</button></div>';
+ });
+ $("#s-medicos").innerHTML=h;
+ $("#medFiltro").onchange=function(){medFiltro=this.value;renderMedicos()};
+ document.querySelectorAll("[data-doc]").forEach(function(b){b.onclick=function(){var p=b.dataset.doc.split("|");var c=candidaturas().filter(function(x){return String(x.id)===p[0]})[0];if(c)abrirDoc(c,p[1])}});
+ document.querySelectorAll("[data-save-med]").forEach(function(b){b.onclick=function(){var c=candidaturas().filter(function(x){return String(x.id)===b.dataset.saveMed})[0];if(c)guardarCandidatura(c)}});
+}
+
+var RENDER={
+medicos:renderMedicos,
+painel:function(){
+ var sa=servicosAtivos(),TODOS=allPedidos(),pc=TODOS.filter(function(p){return p.estado==="Por confirmar"}).length;
+ var hj=TODOS.filter(function(p){return p.data===hoje()&&p.estado!=="Cancelado"});
+ $("#s-painel").innerHTML=
+ '<div class="stats">'
+ +'<div class="stat'+(pc?" warn":"")+'"><b>'+pc+'</b><span>Por confirmar</span></div>'
+ +'<div class="stat"><b>'+hj.length+'</b><span>Atendimentos hoje</span></div>'
+ +'<div class="stat"><b>'+sa[0]+'<small style="font-size:16px;color:var(--dim)">/'+sa[1]+'</small></b><span>Serviços ativos</span></div>'
+ +'<div class="stat"><b>'+D.contactos.length+'</b><span>Contactos</span></div></div>'
+ +'<div class="grid"><div class="card"><h2>Hoje</h2><p class="sub">Quem está marcado para hoje, por ordem de hora.</p>'
+ +(hj.length?hj.slice().sort(function(a,b){return(a.hora||"").localeCompare(b.hora||"")}).map(function(p){return pedidoRow(p)}).join("")
+   :'<div class="empty"><b>Nada marcado para hoje</b>Os pedidos do site leem-se do Supabase; os de WhatsApp ou chamada registam-se em Pedidos.</div>')
+ +'<div class="acts" style="margin-top:16px"><button class="btn" id="goP">Registar um pedido</button><button class="btn ghost" id="goD">Enviar um aviso</button></div></div>'
+ +'<div><div class="card"><h2>Canais da VidaPlena</h2><p class="sub">Os números que o site do cliente mostra.</p>'+canaisHTML()+'</div>'
+ +(REM.length?'<div class="note"><b>Pedidos do site: '+REM.length+'.</b> Vivem no Supabase e esta ADM só os lê — confirmar e cancelar faz-se por WhatsApp, daqui. O ficheiro em Ligação e dados guarda contactos, serviços parados e pedidos manuais.</div>':'<div class="note amber"><b>Nenhum pedido do site à vista.</b> O cartão no topo diz porquê: ou a fila está mesmo vazia, ou as regras do Supabase ainda escondem a tabela de quem entra pelo Clerk.</div>')+'</div></div>';
+ $("#goP").onclick=function(){go("pedidos")};$("#goD").onclick=function(){go("disparos")};bindPedidos();
+},
+pedidos:function(){
+ var lista=allPedidos().filter(function(p){return filtro==="Todos"||p.estado===filtro});
+ $("#s-pedidos").innerHTML=
+ '<div class="card"><h2>Registar um pedido</h2><p class="sub">Os do site leem-se do Supabase. Este formulário é para o que chega por WhatsApp ou chamada, e fica guardado nesta ADM.</p>'
+ +'<div class="f2"><div class="field"><label for="pNome">Nome</label><input id="pNome" placeholder="Nome do cliente"></div>'
+ +'<div class="field"><label for="pTel">Telefone / WhatsApp</label><input id="pTel" inputmode="tel" placeholder="9XX XXX XXX"></div></div>'
+ +'<div class="field"><label for="pServ">Serviço</label><select id="pServ">'+optsServicos()+'</select></div>'
+ +'<div class="f3"><div class="field"><label for="pData">Data</label><input id="pData" type="date"></div>'
+ +'<div class="field"><label for="pHora">Hora</label><input id="pHora" type="time"></div>'
+ +'<div class="field"><label for="pEst">Estado</label><select id="pEst">'+ESTADOS.map(function(e){return"<option>"+e+"</option>"}).join("")+'</select></div></div>'
+ +'<div class="field"><label for="pNotas">Notas da equipa</label><input id="pNotas" placeholder="Bairro, o que a pessoa precisa, quem vai"></div>'
+ +'<button class="btn" id="addP">Juntar o pedido</button></div>'
+ +'<div class="chips">'+["Todos"].concat(ESTADOS).map(function(f){return '<button class="chip'+(filtro===f?" on":"")+'" data-f="'+f+'">'+f+"</button>"}).join("")+"</div>"
+ +'<div class="card"><h2>'+(filtro==="Todos"?"A fila de trabalho":filtro)+'</h2><p class="sub">'+lista.length+" pedido(s). O botão WhatsApp abre a conversa já com a mensagem escrita.</p>"
+ +(lista.length?lista.map(function(p){return pedidoRow(p)}).join(""):'<div class="empty"><b>A fila está vazia</b>Registe um acima — e veja no cartão do topo o que o Supabase está a devolver.</div>')+"</div>";
+ document.querySelectorAll("[data-f]").forEach(function(b){b.onclick=function(){filtro=b.dataset.f;RENDER.pedidos()}});
+ $("#addP").onclick=function(){
+  var nome=$("#pNome").value.trim(),tel=$("#pTel").value.trim();
+  if(!nome||norm(tel).length<9){toast("Falta o nome ou um telefone válido.");return}
+  var novo={nome:nome,tel:tel,servico:$("#pServ").value,data:$("#pData").value,hora:$("#pHora").value,estado:$("#pEst").value,notas:$("#pNotas").value.trim()};
+  if(!D.contactos.some(function(c){return norm(c.tel)===norm(tel)}))D.contactos.push({nome:nome,tel:tel,tipo:"Cliente",consentiu:true});
+  D.pedidos.unshift(novo);renderNav();RENDER.pedidos();
+  toast("Pedido registado nesta ADM. Guarde o ficheiro em Ligação e dados para não o perder — o Supabase aqui é só de leitura.");
+ };
+ bindPedidos();
+},
+servicos:function(){
+ $("#s-servicos").innerHTML='<div class="note"><b>Espelho do site:</b> esta lista é a mesma que o cliente vê ao marcar. Desligar um serviço aqui tira-o dos pedidos e dos disparos desta ADM; para o tirar também do site, exporte os dados em Ligação e dados e peça a atualização da página.</div>'
+ +Object.keys(SERV).map(function(g){
+   var ativos=SERV[g].filter(function(s){return!D.off[s[0]]}).length;
+   return '<div class="card"><h2>'+g+'</h2><p class="sub">'+ativos+" de "+SERV[g].length+" a ser prestados.</p>"
+   +SERV[g].map(function(s){var on=!D.off[s[0]];
+     return '<div class="svc'+(on?"":" off")+'"><div class="who"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>'
+     +(on?"":'<span class="tag r">Parado</span>')
+     +'<button class="sw'+(on?" on":"")+'" data-svc="'+esc(s[0])+'" role="switch" aria-checked="'+on+'" aria-label="'+esc(s[0])+'"></button></div>'}).join("")+"</div>"}).join("");
+ document.querySelectorAll("[data-svc]").forEach(function(b){b.onclick=function(){var n=b.dataset.svc;if(D.off[n])delete D.off[n];else D.off[n]=true;RENDER.servicos()}});
+},
+disparos:function(){
+ $("#s-disparos").innerHTML=
+ '<div class="note"><b>Precisa da API do WhatsApp Business? Para isto, não.</b> Cada botão abre a conversa da pessoa com a mensagem já escrita — a equipa só carrega em enviar. A API só faz falta para envio automático em massa, sem ninguém tocar.</div>'
+ +'<div class="card"><h2>1 · Que mensagem é?</h2><p class="sub">Escolha um modelo e ajuste o texto. {nome}, {servico} e {quando} são trocados pessoa a pessoa.</p>'
+ +'<div class="chips">'+TPLS.map(function(t,i){return '<button class="chip'+(tpl===i?" on":"")+'" data-t="'+i+'">'+t[0]+"</button>"}).join("")+"</div>"
+ +'<div class="f3"><div class="field"><label for="dServ">Serviço</label><select id="dServ">'+optsServicos()+'</select></div>'
+ +'<div class="field"><label for="dData">Data (se houver)</label><input id="dData" type="date"></div>'
+ +'<div class="field"><label for="dHora">Hora</label><input id="dHora" type="time"></div></div>'
+ +'<div class="field"><label for="dTxt">Mensagem</label><textarea id="dTxt">'+esc(TPLS[tpl][1])+"</textarea></div></div>"
+ +'<div class="card"><h2>2 · Quem recebe</h2><p class="sub">Toque nos nomes. Só entra quem deu consentimento para ser contactado.</p>'
+ +(D.contactos.length?'<div class="acts" style="margin-bottom:12px"><button class="btn sm ghost" id="selAll">Escolher todos com consentimento</button><button class="btn sm ghost" id="selNone">Limpar</button></div>'
+   +'<div class="pick">'+D.contactos.map(function(c,i){return '<button class="chip'+(sel[i]?" on":"")+'" data-c="'+i+'"'+(c.consentiu?"":" disabled style=\"opacity:.45\"")+'>'+esc(c.nome)+(c.consentiu?"":" · sem consentimento")+"</button>"}).join("")+"</div>"
+   :'<div class="empty"><b>Ainda não há contactos</b>Junte clientes em Contactos — ou registe um pedido, que o contacto entra sozinho.</div>')
+ +'</div><div class="card"><h2>3 · Fila de envio</h2><p class="sub" id="filaSub"></p><div id="fila"></div></div>';
+ function fila(){
+  var idx=Object.keys(sel).filter(function(i){return sel[i]&&D.contactos[i]});
+  $("#filaSub").textContent=idx.length?idx.length+" conversa(s) por abrir, uma de cada vez. As abertas ficam marcadas como enviadas.":"Escolha quem recebe e a fila monta-se aqui.";
+  $("#fila").innerHTML=idx.length?idx.map(function(i){
+    var c=D.contactos[i],data=$("#dData").value,hora=$("#dHora").value;
+    var quando=data?" no dia "+fmtData(data)+(hora?", às "+hora:""):"";
+    var msg=$("#dTxt").value.replace(/\{nome\}/g,c.nome.split(" ")[0]).replace(/\{servico\}/g,$("#dServ").value.toLowerCase()).replace(/\{quando\}/g,quando);
+    return '<div class="row"><div class="who"><b>'+esc(c.nome)+'</b><span>'+esc(msg)+"</span></div>"
+    +(enviados[i]?'<span class="tag g">Enviado</span>':"")
+    +'<div class="acts"><a class="btn sm wa" target="_blank" rel="noopener" data-open="'+i+'" href="'+waLink(c.tel,msg)+'">Abrir WhatsApp</a>'
+    +(c.email?'<a class="btn sm ghost" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent("VidaPlena")+'&body='+encodeURIComponent(msg)+'">Email</a>':"")
+    +"</div></div>"}).join(""):'<div class="empty"><b>Fila vazia</b>Sem destinatários, sem disparo.</div>';
+  document.querySelectorAll("[data-open]").forEach(function(a){a.onclick=function(){enviados[a.dataset.open]=true;setTimeout(fila,400)}});
+ }
+ document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tpl=+b.dataset.t;enviados={};RENDER.disparos()}});
+ document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){var i=b.dataset.c;sel[i]=!sel[i];b.classList.toggle("on",!!sel[i]);fila()}});
+ var sa=$("#selAll");if(sa)sa.onclick=function(){D.contactos.forEach(function(c,i){if(c.consentiu)sel[i]=true});RENDER.disparos()};
+ var sn=$("#selNone");if(sn)sn.onclick=function(){sel={};enviados={};RENDER.disparos()};
+ ["dTxt","dServ","dData","dHora"].forEach(function(id){$("#"+id).addEventListener("input",fila)});
+ fila();
+},
+contactos:function(){
+ $("#s-contactos").innerHTML=
+ '<div class="card"><h2>Juntar um contacto</h2><p class="sub">Sem consentimento, a pessoa fica na lista mas nunca entra num disparo.</p>'
+ +'<div class="f3"><div class="field"><label for="cNome">Nome</label><input id="cNome"></div>'
+ +'<div class="field"><label for="cTel">Telefone / WhatsApp</label><input id="cTel" inputmode="tel" placeholder="9XX XXX XXX"></div>'
+ +'<div class="field"><label for="cEmail">Email (opcional)</label><input id="cEmail" type="email"></div></div>'
+ +'<div class="f2"><div class="field"><label for="cTipo">Tipo</label><select id="cTipo"><option>Cliente</option><option>Família</option><option>Equipa</option><option>Parceiro</option></select></div>'
+ +'<div class="field"><label for="cCons">Consentiu ser contactado?</label><select id="cCons"><option value="1">Sim, consentiu</option><option value="">Ainda não</option></select></div></div>'
+ +'<button class="btn" id="addC">Juntar o contacto</button></div>'
+ +'<div class="card"><h2>Colar uma lista inteira</h2><p class="sub">Uma pessoa por linha: Nome, 9XX XXX XXX. Entram como clientes com consentimento — cole só quem aceitou ser contactado.</p>'
+ +'<div class="field"><textarea id="cLista" placeholder="Maria dos Santos, 923 000 111&#10;João Manuel, 944 000 222"></textarea></div>'
+ +'<button class="btn ghost" id="addLista">Importar a lista</button></div>'
+ +'<div class="card"><h2>'+D.contactos.length+' contacto(s)</h2><p class="sub">WhatsApp e chamada a um toque.</p>'
+ +(D.contactos.length?D.contactos.map(function(c,i){
+   return '<div class="row"><div class="who"><b>'+esc(c.nome)+'</b><span>'+esc(c.tipo)+" · "+esc(c.tel)+(c.email?" · "+esc(c.email):"")+"</span></div>"
+   +'<span class="tag '+(c.consentiu?"g":"a")+'">'+(c.consentiu?"Consentiu":"Sem consentimento")+"</span>"
+   +'<div class="acts"><a class="btn sm wa" target="_blank" rel="noopener" href="'+waLink(c.tel,"Olá "+c.nome.split(" ")[0]+", é a VidaPlena. ")+'">WhatsApp</a>'
+   +'<a class="btn sm ghost" href="tel:+'+norm(c.tel)+'">Ligar</a>'
+   +'<button class="btn sm danger" data-delc="'+i+'">Apagar</button></div></div>'}).join("")
+   :'<div class="empty"><b>Lista vazia</b>Junte a primeira pessoa acima.</div>')+"</div>";
+ $("#addC").onclick=function(){
+  var nome=$("#cNome").value.trim(),tel=$("#cTel").value.trim();
+  if(!nome||norm(tel).length<9){toast("Falta o nome ou um telefone válido.");return}
+  D.contactos.push({nome:nome,tel:tel,email:$("#cEmail").value.trim(),tipo:$("#cTipo").value,consentiu:!!$("#cCons").value});
+  renderNav();RENDER.contactos();toast("Contacto guardado.");
+ };
+ $("#addLista").onclick=function(){
+  var n=0;$("#cLista").value.split(/\n/).forEach(function(l){
+   var m=l.match(/^(.*?)[,;\t]\s*([+\d][\d\s]{7,})$/);if(!m)return;
+   var nome=m[1].trim(),tel=m[2].trim();
+   if(nome&&norm(tel).length>=9&&!D.contactos.some(function(c){return norm(c.tel)===norm(tel)})){D.contactos.push({nome:nome,tel:tel,tipo:"Cliente",consentiu:true});n++}});
+  renderNav();RENDER.contactos();toast(n?n+" contacto(s) importados.":"Não reconheci nenhuma linha — use Nome, número.");
+ };
+ document.querySelectorAll("[data-delc]").forEach(function(b){b.onclick=function(){D.contactos.splice(+b.dataset.delc,1);sel={};renderNav();RENDER.contactos()}});
+},
+ligacao:function(){
+ $("#s-ligacao").innerHTML=
+ '<div class="card"><h2>Duas páginas, uma só operação</h2><p class="sub">O site do cliente marca e vende; esta ADM gere. Quem entra decide o Clerk; os pedidos vivem na tabela pedidos do Supabase, que esta página lê.</p>'
+ +'<div class="steps">'
+ +'<div class="step"><i>01 · SITE</i><b>O cliente pede</b><p>Marca consulta, domicílio ou farmácia; o pedido grava-se na tabela pedidos do Supabase e segue também para o WhatsApp +244 933 625 363.</p></div>'
+ +'<div class="step"><i>02 · ADM</i><b>Aparece na fila</b><p>Depois do login Clerk, esta página lê a tabela a cada 30 segundos, o contacto junta-se à lista e a confirmação sai daqui, já escrita.</p></div>'
+ +'<div class="step"><i>03 · VOLTA</i><b>O site acompanha</b><p>Serviços parados aqui saem no ficheiro de dados, para a página do cliente ser atualizada com eles.</p></div></div></div>'
+ +'<div class="grid"><div class="card"><h2>Guardar e trazer o trabalho</h2><p class="sub">Os pedidos do site vivem no Supabase e não precisam disto. O ficheiro guarda o resto do trabalho local: contactos, serviços parados e pedidos manuais.</p>'
+ +'<div class="acts"><button class="btn" id="exp">Descarregar os dados</button><button class="btn ghost" id="impBtn">Abrir um ficheiro guardado</button><input type="file" id="imp" accept="application/json,.json" hidden></div>'
+ +'<p class="sub" style="margin:14px 0 0">Agora: '+D.pedidos.length+" pedido(s), "+D.contactos.length+" contacto(s), "+Object.keys(D.off).length+" serviço(s) parados.</p></div>"
+ +'<div class="card"><h2>Canais ligados</h2><p class="sub">Os mesmos do site.</p>'+canaisHTML()+'</div></div>'
+ +'<div class="note"><b>Clerk manda na entrada, Supabase guarda os pedidos.</b> App Vida Plena no Clerk (email e senha, ou Google), só para vidaplena640@gmail.com e vladimiro.prata2vlad@gmail.com — qualquer outra conta é bloqueada e deslogada. O Supabase (projeto gocgnbbtkvfgsrggcxgk, tabela pedidos) está aqui em modo de leitura: '+(sbErro?"neste momento está a recusar a leitura, e o cartão do topo mostra o erro tal como ele veio.":REM.length+" pedido(s) à vista"+(REM.length?".":" — se o site já recebeu pedidos, falta o Supabase reconhecer o token do Clerk e as regras (RLS) abrirem a leitura só às contas da equipa; esta página não lê como anónima."))+' Os serviços desligados aqui continuam locais — para saírem do site, exporte os dados e peça a atualização da página.</div>';
+ $("#exp").onclick=function(){
+  var blob=new Blob([JSON.stringify({vidaplena:"adm",guardado:new Date().toISOString(),dados:D},null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vidaplena-adm-"+hoje()+".json";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Ficheiro descarregado.");
+ };
+ $("#impBtn").onclick=function(){$("#imp").click()};
+ $("#imp").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(t){
+   try{var j=JSON.parse(t),d=j.dados||j;
+    D={pedidos:d.pedidos||[],contactos:d.contactos||[],off:d.off||{}};sel={};enviados={};
+    renderNav();RENDER.ligacao();toast("Trabalho de volta: "+D.pedidos.length+" pedidos, "+D.contactos.length+" contactos.");
+   }catch(e){toast("Esse ficheiro não é um guardado desta ADM.")}
+  });
+ };
+}};
+$("#date").textContent=new Date().toLocaleDateString("pt-PT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+iniciarClerk();
+</script>
+</body>
+</html>
