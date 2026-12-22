@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>VidaPlena Médicos — Candidatura para entrevista</title>
+<meta name="description" content="Página dos médicos da VidaPlena, Luanda: cadastre-se para entrevista. O BI e o cartão de médico ficam privados na ADM; só depois de aprovado aparece nos Profissionais da página principal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf3f1; --surface:#ffffff; --surface2:#f4f9f7;
+  --ink:#0b2b2e; --dim:#4d6663; --line:#d5e2dd;
+  --teal:#0e7c6b; --teal-dark:#0a5c50; --teal-soft:#e2f0ec;
+  --amber:#e9a13b; --danger:#b3261e; --danger-soft:#fbeae8;
+  --ok:#0e7c6b; --ok-soft:#e2f0ec;
+  --shadow:0 18px 44px rgba(11,43,46,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#08181a; --surface:#0f2427; --surface2:#123034;
+    --ink:#e8f3f1; --dim:#a7c0bb; --line:#21444a;
+    --teal:#2bb79b; --teal-dark:#5fd3ba; --teal-soft:#143a36;
+    --amber:#f0b45a; --danger:#ff9d94; --danger-soft:#3a1d1b;
+    --ok:#2bb79b; --ok-soft:#143a36;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+a{color:var(--teal-dark)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,[role="button"],select,summary{min-height:2.75rem}
+input:not([type="checkbox"],[type="radio"],[type="file"]){min-height:3rem}
+
+/* ---------- barra superior ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:19px;letter-spacing:-.02em;min-height:44px}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center;flex:none}
+.brand .mark svg{width:20px;height:20px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:uppercase}
+.topnav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.topnav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.topnav a:hover{background:var(--teal-soft)}
+.topnav a.wa{background:var(--teal);color:#fff}
+.topnav a.wa:hover{background:var(--teal-dark)}
+@media(max-width:640px){.topnav a:not(.wa){display:none}}
+
+/* ---------- estrutura ---------- */
+.wrap{max-width:1160px;margin:0 auto;padding:28px 18px 56px}
+.layout{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
+@media(max-width:920px){.layout{grid-template-columns:1fr;gap:22px}}
+.intro{position:sticky;top:88px}
+@media(max-width:920px){.intro{position:static}}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
+h1{font-size:clamp(30px,5.4vw,44px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
+h1 .hl{color:var(--teal)}
+.lead{color:var(--dim);font-size:17px;margin:0 0 26px;max-width:46ch}
+.flow{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0}
+.flow li{display:flex;gap:14px;position:relative;padding-bottom:20px}
+.flow li:last-child{padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--line)}
+.flow li:last-child::before{display:none}
+.flow .n{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--teal);color:var(--teal-dark);font-weight:800;display:grid;place-items:center;flex:none;z-index:1;font-size:15px}
+.flow b{display:block;font-size:16px}
+.flow p{margin:2px 0 0;color:var(--dim);font-size:14.5px}
+.privacy{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow);
+}
+.privacy svg{width:24px;height:24px;flex:none;color:var(--teal);margin-top:2px}
+.privacy b{display:block;margin-bottom:2px}
+.privacy p{margin:0;color:var(--dim);font-size:14px}
+.contacts{margin-top:18px;font-size:14.5px;color:var(--dim)}
+.contacts a{font-weight:700;text-decoration:none}
+.contacts a:hover{text-decoration:underline}
+
+/* ---------- formulário ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px}
+@media(max-width:560px){.card{padding:20px 16px;border-radius:18px}}
+.card h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.card .sub{margin:0 0 8px;color:var(--dim);font-size:14.5px}
+fieldset{border:0;margin:0;padding:22px 0 0}
+legend{font-weight:800;font-size:16.5px;padding:0;display:flex;align-items:center;gap:10px}
+legend .sn{width:26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);display:grid;place-items:center;font-size:13.5px;font-weight:800}
+.sec-note{color:var(--dim);font-size:13.5px;margin:6px 0 0 36px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.field{display:grid;gap:6px}
+.field.full{grid-column:1/-1}
+label.lab{font-weight:700;font-size:14px}
+label.lab .req{color:var(--danger)}
+.hint{font-size:12.5px;color:var(--dim);margin:0}
+input[type="text"],input[type="email"],input[type="tel"],select,textarea{
+  width:100%;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:16px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+textarea{min-height:104px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+input.bad,select.bad,textarea.bad{border-color:var(--danger)}
+.err{color:var(--danger);font-size:13px;font-weight:600;display:none}
+.err.on{display:block}
+
+/* escolhas (modalidades / dias / períodos) */
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice span{
+  display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--surface2);
+  font-weight:700;font-size:14.5px;cursor:pointer;transition:all .15s;user-select:none;
+}
+.choice span svg{width:18px;height:18px;color:var(--dim)}
+.choice input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.choice input:checked+span svg{color:#fff}
+.choice input:focus-visible+span{box-shadow:0 0 0 3px var(--teal-soft);border-color:var(--teal)}
+.choices.small .choice span{min-height:44px;padding:8px 14px;font-size:14px}
+.group-lab{font-weight:700;font-size:14px;margin:18px 0 0}
+.group-lab .req{color:var(--danger)}
+
+/* documentos */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:640px){.docs{grid-template-columns:1fr}}
+.doc{border:1.5px dashed var(--line);border-radius:16px;padding:16px;background:var(--surface2);display:grid;gap:8px;align-content:start}
+.doc.filled{border-style:solid;border-color:var(--teal)}
+.doc.bad{border-color:var(--danger)}
+.doc .dhead{display:flex;align-items:flex-start;gap:10px}
+.doc .dhead svg{width:22px;height:22px;color:var(--teal);flex:none;margin-top:1px}
+.doc b{font-size:15px;line-height:1.35}
+.doc .req{color:var(--danger)}
+.doc .opt{color:var(--dim);font-weight:600;font-size:12.5px}
+.doc p{margin:0;color:var(--dim);font-size:13px}
+.doc .pick{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+  padding:10px 16px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal-dark);
+  font-weight:800;font-size:14.5px;cursor:pointer;background:var(--surface);text-align:center;
+}
+.doc .pick:hover{background:var(--teal-soft)}
+.doc input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.doc .fileline{display:none;align-items:center;gap:8px;background:var(--ok-soft);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;word-break:break-all}
+.doc.filled .fileline{display:flex}
+.doc .fileline .rm{margin-left:auto;flex:none;border:0;background:transparent;color:var(--danger);font-weight:800;cursor:pointer;min-width:40px;min-height:40px;border-radius:8px;font-size:13px}
+.doc .fileline .sz{color:var(--dim);font-weight:500;white-space:nowrap}
+
+/* consentimento + envio */
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:24px;cursor:pointer}
+.consent input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--teal);cursor:pointer}
+.consent span{font-size:14px;color:var(--dim)}
+.consent b{color:var(--ink)}
+.consent.bad{border-color:var(--danger)}
+.submit{
+  width:100%;margin-top:18px;min-height:56px;border:0;border-radius:16px;cursor:pointer;
+  background:var(--teal);color:#fff;font-weight:800;font-size:17px;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,opacity .15s;
+}
+.submit:hover:not(:disabled){background:var(--teal-dark)}
+.submit:disabled{opacity:.65;cursor:wait}
+.submit svg{width:20px;height:20px}
+.spinner{width:20px;height:20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
+.status{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:14.5px;display:none}
+.status.on{display:block}
+.status.errbox{background:var(--danger-soft);color:var(--danger);font-weight:600}
+.status.infobox{background:var(--teal-soft);color:var(--teal-dark);font-weight:600}
+.fineprint{color:var(--dim);font-size:13px;margin:14px 0 0;text-align:center}
+
+/* ---------- sucesso ---------- */
+.success{display:none;text-align:left}
+.success.on{display:block}
+.success .badge{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);display:grid;place-items:center;margin-bottom:18px}
+.success .badge svg{width:32px;height:32px;color:var(--teal)}
+.success h2{font-size:26px;margin:0 0 8px}
+.success p{color:var(--dim);margin:0 0 14px}
+.refcode{display:inline-block;background:var(--surface2);border:1.5px dashed var(--teal);border-radius:12px;padding:10px 16px;font-weight:800;font-size:18px;letter-spacing:.04em;margin:4px 0 18px}
+.next{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.next li{display:flex;gap:10px;color:var(--dim);font-size:15px}
+.next li svg{width:20px;height:20px;color:var(--teal);flex:none;margin-top:2px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--teal)}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+.btn.ghost:hover{background:var(--teal-soft)}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--line);background:var(--surface)}
+.foot-in{max-width:1160px;margin:0 auto;padding:24px 18px 34px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:14px;color:var(--dim)}
+.foot-in a{color:var(--ink);font-weight:600;text-decoration:none;padding:6px 0;display:inline-block}
+.foot-in a:hover{text-decoration:underline}
+.foot-in .adm{margin-left:auto;font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="https://vida-plena-dusky.vercel.app/">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span>
+      <span>VidaPlena<small>Médicos · Luanda</small></span>
+    </a>
+    <nav class="topnav" aria-label="Ligações principais">
+      <a href="https://vida-plena-dusky.vercel.app/">Página principal</a>
+      <a href="https://vida-plena-dusky.vercel.app/#profissionais">Profissionais</a>
+      <a class="wa" href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <section class="intro" aria-labelledby="titulo">
+      <p class="kicker">Página dos médicos</p>
+      <h1 id="titulo">Cadastre-se para a <span class="hl">entrevista</span> na VidaPlena.</h1>
+      <p class="lead">Preencha os seus dados e envie os documentos por esta página. A candidatura entra diretamente no painel da administração (ADM) da VidaPlena, onde a equipa a avalia e marca a entrevista consigo.</p>
+
+      <ol class="flow">
+        <li>
+          <span class="n">1</span>
+          <div><b>Cadastro e documentos</b>
+          <p>Nome, especialidade, cédula, contactos, disponibilidade e os documentos obrigatórios: BI e cartão de médico.</p></div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div><b>Entrevista com a equipa</b>
+          <p>A ADM recebe a candidatura em privado, confirma os documentos e contacta-o pelo telefone/WhatsApp ou email para a entrevista.</p></div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div><b>Aprovado, aparece na página principal</b>
+          <p>Só depois da aprovação é que o seu nome, especialidade e foto (se a enviar) passam para os <a href="https://vida-plena-dusky.vercel.app/#profissionais">Profissionais</a> da página principal.</p></div>
+        </li>
+      </ol>
+
+      <div class="privacy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
+        <div>
+          <b>Os documentos ficam só na ADM</b>
+          <p>O BI e o cartão de médico nunca são publicados na página principal nem enviados por WhatsApp. Servem apenas para a equipa confirmar a sua identidade e habilitação antes da entrevista.</p>
+        </div>
+      </div>
+
+      <p class="contacts">Dúvidas antes de enviar? Fale com a equipa no <a href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">WhatsApp +244 933 625 363</a> ou por email: <a href="mailto:vidaplena640@gmail.com">vidaplena640@gmail.com</a>.</p>
+    </section>
+
+    <section class="card" aria-labelledby="formTitulo">
+      <div id="formWrap">
+        <h2 id="formTitulo">Candidatura de médico</h2>
+        <p class="sub">Campos com <span style="color:var(--danger);font-weight:700">*</span> são obrigatórios. Leva cerca de 3 minutos.</p>
+
+        <form id="candForm" novalidate>
+          <fieldset>
+            <legend><span class="sn">1</span> Dados profissionais</legend>
+            <div class="grid">
+              <div class="field full">
+                <label class="lab" for="nome">Nome completo <span class="req">*</span></label>
+                <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Dra. Ana Miguel dos Santos">
+                <p class="err" id="err-nome">Escreva o seu nome completo.</p>
+              </div>
+              <div class="field">
+                <label class="lab" for="especialidade">Especialidade <span class="req">*</span></label>
+                <select id="especialidade" name="especialidade">
+                  <option value="">Escolha…</option>
+                  <option>Medicina Geral</option>
+                  <option>Medicina Interna</option>
+                  <option>Pediatria</option>
+                  <option>Ginecologia e Obstetrícia</option>
+                  <option>Cardiologia</option>
+                  <option>Dermatologia</option>
+                  <option>Ortopedia e Traumatologia</option>
+                  <option>Oftalmologia</option>
+                  <option>Otorrinolaringologia</option>
+                  <option>Neurologia</option>
+                  <option>Psiquiatria</option>
+                  <option>Cirurgia Geral</option>
+                  <option>Urologia</option>
+                  <option>Endocrinologia</option>
+                  <option>Gastroenterologia</option>
+                  <option>Pneumologia</option>
+                  <option>Nefrologia</option>
+                  <option>Radiologia / Imagiologia</option>
+                  <option>Anestesiologia</option>
+                  <option>Medicina Dentária</option>
+                  <option>Medicina Física e Reabilitação</option>
+                  <option value="Outra">Outra especialidade</option>
+                </select>
+                <p class="err" id="err-especialidade">Escolha a sua especialidade.</p>
+              </div>
+              <div class="field" id="outraEspWrap" hidden>
+                <label class="lab" for="outraEspecialidade">Qual é a especialidade? <span class="req">*</span></label>
+                <input type="text" id="outraEspecialidade" placeholder="Escreva a especialidade">
+                <p class="err" id="err-outraEspecialidade">Escreva a sua especialidade.</p>
+              </div>
+              <div class="field">
+                <label class="lab" for="cedula">N.º da cédula profissional <span class="req">*</span></label>
+                <input type="text" id="cedula" name="cedula" inputmode="text" placeholder="N.º da Ordem dos Médicos">
+                <p class="hint">O número que consta no cartão de médico.</p>
+                <p class="err" id="err-cedula">Indique o número da cédula profissional.</p>
+              </div>
+              <div class="field">
+                <label class="lab" for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com">
+                <p class="err" id="err-email">Indique um email válido.</p>
+              </div>
+              <div class="field">
+                <label class="lab" for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="+244 9XX XXX XXX">
+                <p class="hint">É por aqui que a equipa marca a entrevista.</p>
+                <p class="err" id="err-telefone">Indique um número de telefone válido.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="sn">2</span> Disponibilidade e modalidades</legend>
+
+            <p class="group-lab">Onde pode atender? <span class="req">*</span></p>
+            <div class="choices" id="modalidades">
+              <label class="choice"><input type="checkbox" name="modalidade" value="Na clínica">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M2 21h20"/><path d="M10 9v4M8 11h4"/></svg>Na clínica</span></label>
+              <label class="choice"><input type="checkbox" name="modalidade" value="Ao domicílio">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></svg>Ao domicílio</span></label>
+              <label class="choice"><input type="checkbox" name="modalidade" value="Online">
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="13" height="14" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>Online</span></label>
+            </div>
+            <p class="err" id="err-modalidades">Escolha pelo menos uma modalidade.</p>
+
+            <p class="group-lab">Dias disponíveis <span class="req">*</span></p>
+            <div class="choices small" id="dias">
+              <label class="choice"><input type="checkbox" name="dia" value="Segunda"><span>Seg</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Terça"><span>Ter</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Quarta"><span>Qua</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Quinta"><span>Qui</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Sexta"><span>Sex</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Sábado"><span>Sáb</span></label>
+              <label class="choice"><input type="checkbox" name="dia" value="Domingo"><span>Dom</span></label>
+            </div>
+            <p class="err" id="err-dias">Escolha pelo menos um dia.</p>
+
+            <p class="group-lab">Períodos <span class="req">*</span></p>
+            <div class="choices small" id="periodos">
+              <label class="choice"><input type="checkbox" name="periodo" value="Manhã"><span>Manhã</span></label>
+              <label class="choice"><input type="checkbox" name="periodo" value="Tarde"><span>Tarde</span></label>
+              <label class="choice"><input type="checkbox" name="periodo" value="Noite"><span>Noite</span></label>
+            </div>
+            <p class="err" id="err-periodos">Escolha pelo menos um período.</p>
+
+            <div class="grid">
+              <div class="field full">
+                <label class="lab" for="disponibilidadeNota">Disponibilidade — detalhes</label>
+                <input type="text" id="disponibilidadeNota" placeholder="Ex.: segundas e quartas das 9h às 13h; urgências ao domicílio com aviso">
+              </div>
+              <div class="field full">
+                <label class="lab" for="resumo">Resumo profissional <span class="req">*</span></label>
+                <textarea id="resumo" placeholder="Formação, anos de experiência, onde trabalhou, áreas de interesse…"></textarea>
+                <p class="hint">Este resumo ajuda a equipa na entrevista. Se for aprovado, uma versão curta pode aparecer no seu perfil público.</p>
+                <p class="err" id="err-resumo">Escreva um resumo breve (pelo menos algumas linhas).</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="sn">3</span> Documentos privados</legend>
+            <p class="sec-note">PDF, JPG ou PNG, até 3 MB cada. Ficam guardados apenas na ADM — nunca na página principal nem no WhatsApp.</p>
+            <div class="docs">
+              <div class="doc" id="doc-bi">
+                <div class="dhead">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M5.5 17c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2M14 9.5h5M14 13h5"/></svg>
+                  <b>Bilhete de Identidade (BI) <span class="req">*</span></b>
+                </div>
+                <p>Foto legível ou PDF da frente e verso, se possível num só ficheiro.</p>
+                <label class="pick" for="file-bi">Escolher ficheiro</label>
+                <input type="file" id="file-bi" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="bi">Remover</button></div>
+                <p class="err" id="err-bi">Anexe o BI (PDF, JPG ou PNG, até 3 MB).</p>
+              </div>
+
+              <div class="doc" id="doc-cartao">
+                <div class="dhead">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M12 8v6M9 11h6"/></svg>
+                  <b>Cartão de médico / cédula <span class="req">*</span></b>
+                </div>
+                <p>Cartão da Ordem dos Médicos ou documento da cédula profissional.</p>
+                <label class="pick" for="file-cartao">Escolher ficheiro</label>
+                <input type="file" id="file-cartao" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="cartao">Remover</button></div>
+                <p class="err" id="err-cartao">Anexe o cartão de médico (PDF, JPG ou PNG, até 3 MB).</p>
+              </div>
+
+              <div class="doc" id="doc-cv">
+                <div class="dhead">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg>
+                  <b>Currículo (CV) <span class="opt">opcional</span></b>
+                </div>
+                <p>Ajuda a equipa a preparar a entrevista.</p>
+                <label class="pick" for="file-cv">Escolher ficheiro</label>
+                <input type="file" id="file-cv" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+                <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="cv">Remover</button></div>
+                <p class="err" id="err-cv">Ficheiro inválido: PDF, JPG ou PNG, até 3 MB.</p>
+              </div>
+
+              <div class="doc" id="doc-foto">
+                <div class="dhead">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2.5L21 18"/></svg>
+                  <b>Foto profissional <span class="opt">opcional</span></b>
+                </div>
+                <p>Só é publicada nos Profissionais depois da aprovação. JPG ou PNG.</p>
+                <label class="pick" for="file-foto">Escolher foto</label>
+                <input type="file" id="file-foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="foto">Remover</button></div>
+                <p class="err" id="err-foto">Foto inválida: JPG ou PNG, até 3 MB.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <label class="consent" id="consentWrap">
+            <input type="checkbox" id="consentimento">
+            <span><b>Consentimento.</b> Autorizo a VidaPlena a tratar os meus dados e documentos apenas para avaliar esta candidatura e marcar a entrevista. Sei que o BI e o cartão de médico ficam privados na ADM, que nada é publicado sem aprovação, e que a foto, se a enviar, só aparece no meu perfil público depois de aprovado. Posso pedir a correção ou eliminação dos dados por <b>vidaplena640@gmail.com</b>.</span>
+          </label>
+          <p class="err" id="err-consentimento" style="margin-top:8px">É preciso aceitar o consentimento para enviar.</p>
+
+          <button type="submit" class="submit" id="submitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>
+            <span>Enviar candidatura para entrevista</span>
+          </button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <p class="fineprint">Ao enviar, a candidatura entra diretamente na ADM da VidaPlena. Não envie o BI nem o cartão de médico por WhatsApp.</p>
+        </form>
+      </div>
+
+      <div class="success" id="success" tabindex="-1">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
+        <h2>Candidatura enviada.</h2>
+        <p id="successText">A sua candidatura entrou na ADM da VidaPlena, com os documentos em privado. Guarde a referência:</p>
+        <div><span class="refcode" id="refCode">VP-MED-0000</span></div>
+        <ul class="next">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>A equipa confirma o BI e o cartão de médico na ADM — nada fica público nesta fase.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Recebe o contacto para a entrevista pelo telefone/WhatsApp ou email que indicou.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Se for aprovado, o seu perfil passa para os Profissionais da página principal.</span></li>
+        </ul>
+        <div class="btnrow">
+          <a class="btn primary" href="https://vida-plena-dusky.vercel.app/#profissionais">Ver Profissionais</a>
+          <a class="btn ghost" id="waAfter" href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">Avisar no WhatsApp</a>
+        </div>
+        <p style="margin-top:16px;font-size:13.5px">O aviso no WhatsApp leva só o seu nome e a referência — os documentos ficam na ADM, como deve ser.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span><b style="color:var(--ink)">VidaPlena</b> · Farmácia e clínica · Luanda</span>
+    <a href="https://vida-plena-dusky.vercel.app/">Página principal</a>
+    <a href="https://vida-plena-dusky.vercel.app/#profissionais">Profissionais</a>
+    <a href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">WhatsApp +244 933 625 363</a>
+    <a href="mailto:vidaplena640@gmail.com">vidaplena640@gmail.com</a>
+    <a class="adm" href="https://vida-plena-adm.vercel.app" target="_blank" rel="noopener">Equipa · ADM</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var SB_URL="https://gocgnbbtkvfgsrggcxgk.supabase.co";
+var SB_KEY="sb_publishable_5EbCIeCJYS8ej58OL4pq4Q_qMSry4qW";
+var BUCKET="documentos-medicos";
+var MAX_BYTES=3*1024*1024;
+
+function $(s){return document.querySelector(s)}
+function $all(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function fmtSize(b){return b<1024?b+" B":b<1024*1024?Math.round(b/1024)+" KB":(b/1024/1024).toFixed(1).replace(".",",")+" MB"}
+function showErr(id,on){var e=$("#err-"+id);if(e)e.classList.toggle("on",!!on)}
+function setStatus(msg,kind){
+  var s=$("#status");s.textContent=msg||"";
+  s.className="status"+(msg?" on "+(kind||"infobox"):"");
+}
+
+/* ---------- especialidade "Outra" ---------- */
+var espSel=$("#especialidade");
+espSel.addEventListener("change",function(){
+  $("#outraEspWrap").hidden = espSel.value!=="Outra";
+});
+
+/* ---------- documentos ---------- */
+var DOCS={
+  bi:    {label:"Bilhete de Identidade (BI)", required:true,  types:["application/pdf","image/jpeg","image/png"]},
+  cartao:{label:"Cartão de médico / cédula",  required:true,  types:["application/pdf","image/jpeg","image/png"]},
+  cv:    {label:"Currículo (CV)",              required:false, types:["application/pdf","image/jpeg","image/png"]},
+  foto:  {label:"Foto profissional",           required:false, types:["image/jpeg","image/png"]}
+};
+var files={bi:null,cartao:null,cv:null,foto:null};
+
+function validFile(key,f){
+  if(!f)return !DOCS[key].required;
+  var ext=(f.name.split(".").pop()||"").toLowerCase();
+  var extOk = key==="foto" ? ["jpg","jpeg","png"].indexOf(ext)>=0
+                           : ["pdf","jpg","jpeg","png"].indexOf(ext)>=0;
+  var typeOk = !f.type || DOCS[key].types.indexOf(f.type)>=0;
+  return extOk && typeOk && f.size>0 && f.size<=MAX_BYTES;
+}
+Object.keys(DOCS).forEach(function(key){
+  var input=$("#file-"+key), box=$("#doc-"+key);
+  input.addEventListener("change",function(){
+    var f=input.files&&input.files[0];
+    if(!f)return;
+    if(!validFile(key,f)){
+      files[key]=null;input.value="";
+      box.classList.remove("filled");box.classList.add("bad");
+      showErr(key,true);
+      setStatus("O ficheiro de «"+DOCS[key].label+"» não serve: tem de ser "+(key==="foto"?"JPG ou PNG":"PDF, JPG ou PNG")+" e ter no máximo 3 MB (este tem "+fmtSize(f.size)+").","errbox");
+      return;
+    }
+    files[key]=f;
+    box.classList.add("filled");box.classList.remove("bad");
+    box.querySelector(".fname").textContent=f.name;
+    box.querySelector(".sz").textContent="· "+fmtSize(f.size);
+    showErr(key,false);setStatus("");
+  });
+  ["dragover","dragleave","drop"].forEach(function(ev){
+    box.addEventListener(ev,function(e){
+      e.preventDefault();
+      box.style.borderColor = ev==="dragover" ? "var(--teal)" : "";
+      if(ev==="drop"&&e.dataTransfer.files.length){
+        input.files=e.dataTransfer.files;
+        input.dispatchEvent(new Event("change"));
+      }
+    });
+  });
+});
+$all("[data-clear]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var key=btn.getAttribute("data-clear");
+    files[key]=null;$("#file-"+key).value="";
+    $("#doc-"+key).classList.remove("filled");
+    showErr(key,false);
+  });
+});
+
+/* ---------- preparar ficheiro: comprimir imagens, PDF como está ---------- */
+function processFile(f){
+  return new Promise(function(resolve){
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+      var r=new FileReader();
+      r.onload=function(){resolve({blob:f,dataUrl:r.result,tipo:"application/pdf"})};
+      r.onerror=function(){resolve(null)};
+      r.readAsDataURL(f);
+      return;
+    }
+    var url=URL.createObjectURL(f), img=new Image();
+    img.onload=function(){
+      try{
+        var max=1400, w=img.naturalWidth, h=img.naturalHeight;
+        var scale=Math.min(1,max/Math.max(w,h));
+        var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+        var c=document.createElement("canvas");c.width=cw;c.height=ch;
+        var ctx=c.getContext("2d");
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+        ctx.drawImage(img,0,0,cw,ch);
+        var dataUrl=c.toDataURL("image/jpeg",0.72);
+        c.toBlob(function(blob){
+          URL.revokeObjectURL(url);
+          resolve({blob:blob||f,dataUrl:dataUrl,tipo:"image/jpeg"});
+        },"image/jpeg",0.72);
+      }catch(e){URL.revokeObjectURL(url);resolve(null)}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);resolve(null)};
+    img.src=url;
+  });
+}
+
+/* ---------- chamadas Supabase ---------- */
+function fetchTimeout(url,opts,ms){
+  return new Promise(function(resolve,reject){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    if(ctrl)opts.signal=ctrl.signal;
+    var t=setTimeout(function(){if(ctrl)ctrl.abort();reject(new Error("timeout"))},ms);
+    fetch(url,opts).then(function(r){clearTimeout(t);resolve(r)},
+                          function(e){clearTimeout(t);reject(e)});
+  });
+}
+function sbHeaders(extra){
+  var h={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
+  if(extra)Object.keys(extra).forEach(function(k){h[k]=extra[k]});
+  return h;
+}
+function uploadDoc(path,doc){
+  return fetchTimeout(SB_URL+"/storage/v1/object/"+BUCKET+"/"+path,{
+    method:"POST",
+    headers:sbHeaders({"Content-Type":doc.tipo,"x-upsert":"false"}),
+    body:doc.blob
+  },30000).then(function(r){return r.ok});
+}
+function insertRow(table,row){
+  return fetchTimeout(SB_URL+"/rest/v1/"+table,{
+    method:"POST",
+    headers:sbHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),
+    body:JSON.stringify(row)
+  },30000).then(function(r){return r.ok});
+}
+function insertPedidoFallback(row){
+  /* Via simples primeiro (formulário, sem verificação prévia), como no site
+     principal; se falhar, JSON normal. */
+  var corpo=Object.keys(row).filter(function(k){return row[k]!==null&&row[k]!==undefined})
+    .map(function(k){return encodeURIComponent(k)+"="+
+      encodeURIComponent(typeof row[k]==="object"?JSON.stringify(row[k]):String(row[k]))}).join("&");
+  return fetchTimeout(SB_URL+"/rest/v1/pedidos?apikey="+encodeURIComponent(SB_KEY),{
+    method:"POST",
+    headers:{"Content-Type":"application/x-www-form-urlencoded","Prefer":"return=minimal"},
+    body:corpo
+  },45000).then(function(r){return r.ok?true:insertRow("pedidos",row)},
+                function(){return insertRow("pedidos",row)});
+}
+
+/* ---------- validação ---------- */
+function checked(name){
+  return $all('input[name="'+name+'"]:checked').map(function(i){return i.value});
+}
+function validate(){
+  var ok=true, firstBad=null;
+  function mark(id,bad,el){
+    showErr(id,bad);
+    if(el)el.classList.toggle("bad",bad);
+    if(bad){ok=false;if(!firstBad)firstBad=el||$("#err-"+id)}
+  }
+  var nome=$("#nome"), email=$("#email"), tel=$("#telefone"),
+      cedula=$("#cedula"), resumo=$("#resumo");
+  mark("nome", nome.value.trim().length<5, nome);
+  mark("especialidade", !espSel.value, espSel);
+  if(espSel.value==="Outra"){
+    var outra=$("#outraEspecialidade");
+    mark("outraEspecialidade", outra.value.trim().length<3, outra);
+  }
+  mark("cedula", cedula.value.trim().length<3, cedula);
+  mark("email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()), email);
+  mark("telefone", tel.value.replace(/\D/g,"").length<9, tel);
+  mark("modalidades", checked("modalidade").length===0, null);
+  mark("dias", checked("dia").length===0, null);
+  mark("periodos", checked("periodo").length===0, null);
+  mark("resumo", resumo.value.trim().length<30, resumo);
+  Object.keys(DOCS).forEach(function(key){
+    var bad=!validFile(key,files[key]);
+    $("#doc-"+key).classList.toggle("bad",bad);
+    mark(key,bad,null);
+    if(bad&&!firstBad)firstBad=$("#doc-"+key);
+  });
+  var consent=$("#consentimento").checked;
+  $("#consentWrap").classList.toggle("bad",!consent);
+  mark("consentimento",!consent,null);
+  if(!ok&&firstBad)firstBad.scrollIntoView({behavior:"smooth",block:"center"});
+  return ok;
+}
+
+/* ---------- envio ---------- */
+var sending=false;
+$("#candForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(sending)return;
+  setStatus("");
+  if(!validate()){
+    setStatus("Falta preencher ou corrigir os campos assinalados a vermelho.","errbox");
+    return;
+  }
+  sending=true;
+  var btn=$("#submitBtn"), btnHtml=btn.innerHTML;
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>A enviar candidatura e documentos…</span>';
+
+  var especialidade = espSel.value==="Outra" ? $("#outraEspecialidade").value.trim() : espSel.value;
+  var ref="VP-MED-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  var candidatura={
+    referencia:ref,
+    nome:$("#nome").value.trim(),
+    especialidade:especialidade,
+    cedula:$("#cedula").value.trim(),
+    email:$("#email").value.trim(),
+    telefone:$("#telefone").value.trim(),
+    modalidades:checked("modalidade"),
+    dias:checked("dia"),
+    periodos:checked("periodo"),
+    disponibilidade:checked("dia").join(", ")+" · "+checked("periodo").join(", ")+
+      ($("#disponibilidadeNota").value.trim()?" · "+$("#disponibilidadeNota").value.trim():""),
+    resumo:$("#resumo").value.trim(),
+    consentimento:true,
+    enviada_em:new Date().toISOString()
+  };
+
+  var keys=Object.keys(DOCS).filter(function(k){return files[k]});
+  Promise.all(keys.map(function(k){
+    return processFile(files[k]).then(function(p){return {key:k,file:files[k],proc:p}});
+  })).then(function(docs){
+    if(docs.some(function(d){return !d.proc}))throw new Error("process");
+    var stamp=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+    var paths={};
+    /* 1) via principal: bucket privado + tabela de candidaturas */
+    return Promise.all(docs.map(function(d){
+      var ext=d.proc.tipo==="application/pdf"?"pdf":"jpg";
+      var path="candidatura-"+stamp+"/"+d.key+"."+ext;
+      paths[d.key]=path;
+      return uploadDoc(path,d.proc).catch(function(){return false});
+    })).then(function(uploads){
+      var allUp=uploads.every(Boolean);
+      if(!allUp)return {docs:docs,paths:paths,via:null};
+      return insertRow("candidaturas_medicos",{
+        referencia:ref,
+        nome:candidatura.nome,
+        especialidade:candidatura.especialidade,
+        cedula:candidatura.cedula,
+        email:candidatura.email,
+        telefone:candidatura.telefone,
+        disponibilidade:candidatura.disponibilidade,
+        modalidades:candidatura.modalidades,
+        resumo:candidatura.resumo,
+        estado:"Nova",
+        origem:"pagina_medicos",
+        consentimento:true,
+        documentos:paths
+      }).then(function(ok){return {docs:docs,paths:paths,via:ok?"candidaturas":null}},
+              function(){return {docs:docs,paths:paths,via:null}});
+    });
+  }).then(function(res){
+    if(res.via)return true;
+    /* 2) reserva: tabela pedidos existente, que a ADM já lê.
+       Documentos comprimidos em data URL dentro de dados.documentos —
+       privados na ADM, nunca públicos nem por WhatsApp. */
+    var documentos={};
+    res.docs.forEach(function(d){
+      documentos[d.key]={
+        rotulo:DOCS[d.key].label,
+        nome:d.file.name,
+        tipo:d.proc.tipo,
+        tamanho:d.file.size,
+        caminho_storage:res.paths[d.key]||null,
+        data_url:d.proc.dataUrl
+      };
+    });
+    return insertPedidoFallback({
+      nome:candidatura.nome,
+      telefone:candidatura.telefone,
+      email:candidatura.email,
+      estado:"pendente",
+      origem:"candidatura_medico",
+      observacoes:"Candidatura de médico ("+ref+") — "+candidatura.especialidade+
+        " · cédula "+candidatura.cedula+" · "+candidatura.modalidades.join(", ")+
+        " · Documentos privados em dados.documentos (BI e cartão de médico).",
+      dados:{
+        tipo:"Candidatura de médico",
+        codigo:ref,
+        candidatura:candidatura,
+        documentos:documentos
+      }
+    });
+  }).then(function(ok){
+    sending=false;
+    if(!ok)throw new Error("insert");
+    $("#formWrap").style.display="none";
+    var s=$("#success");
+    $("#refCode").textContent=ref;
+    $("#successText").textContent="Obrigado, "+candidatura.nome.split(" ")[0]+
+      ". A sua candidatura ("+candidatura.especialidade+") entrou na ADM da VidaPlena, com os documentos em privado. Guarde a referência:";
+    $("#waAfter").href="https://wa.me/244933625363?s=t&text="+
+      encodeURIComponent("Olá, VidaPlena! Sou "+candidatura.nome+" ("+candidatura.especialidade+
+        "). Enviei a minha candidatura de médico pela página dos médicos. Referência: "+ref+".");
+    s.classList.add("on");
+    s.focus();
+    s.scrollIntoView({behavior:"smooth",block:"start"});
+  }).catch(function(){
+    sending=false;
+    btn.disabled=false;btn.innerHTML=btnHtml;
+    setStatus("Não conseguimos enviar agora — pode ser a ligação. Os seus dados continuam preenchidos: tente outra vez. Se continuar a falhar, escreva para vidaplena640@gmail.com (não envie o BI nem o cartão de médico por WhatsApp).","errbox");
+    $("#status").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+});
+
+/* limpar erro ao corrigir */
+$all("input,select,textarea").forEach(function(el){
+  el.addEventListener("input",function(){el.classList.remove("bad")});
+  el.addEventListener("change",function(){el.classList.remove("bad")});
+});
+})();
+</script>
+</body>
+</html>

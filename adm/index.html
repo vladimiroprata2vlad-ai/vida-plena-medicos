@@ -433,8 +433,8 @@ function carregarCandidaturas(){if(!sb||!utilizador)return Promise.resolve();
 function abrirDoc(c,tipo){
  if(c.fonte==="tabela"){var path=c.paths&&c.paths[tipo];if(!path){toast("Documento não enviado.");return}
   sb.storage.from("documentos-medicos").createSignedUrl(path,300).then(function(r){if(r.error||!r.data){toast("Não consegui abrir o documento privado.");return}window.open(r.data.signedUrl,"_blank","noopener")});return}
- var d=c.docs&&c.docs[tipo];if(!d||!d.dados){toast("Documento não enviado.");return}
- var w=window.open("","_blank");if(w){w.document.write('<title>'+esc(d.nome||tipo)+'</title><iframe src="'+d.dados+'" style="border:0;width:100%;height:100vh"></iframe>');w.document.close()}
+ var d=c.docs&&c.docs[tipo];var dadosDoc=d&&(d.dados||d.data_url);if(!dadosDoc){toast("Documento não enviado.");return}
+ var w=window.open("","_blank");if(w){w.document.write('<title>'+esc(d.nome||tipo)+'</title><iframe src="'+dadosDoc+'" style="border:0;width:100%;height:100vh"></iframe>');w.document.close()}
 }
 function guardarCandidatura(c){
  var estado=document.getElementById("med-est-"+c.id).value;
