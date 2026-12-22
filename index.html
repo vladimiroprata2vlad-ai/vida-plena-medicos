@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>VidaPlena Médicos — Candidatura para entrevista</title>
-<meta name="description" content="Página dos médicos da VidaPlena, Luanda: cadastre-se para entrevista. O BI e o cartão de médico ficam privados na ADM; só depois de aprovado aparece nos Profissionais da página principal.">
+<title>VidaPlena — Cadastramento de médicos</title>
+<meta name="description" content="Cadastramento de médicos da VidaPlena, Luanda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -64,15 +64,10 @@ input:not([type="checkbox"],[type="radio"],[type="file"]){min-height:3rem}
 @media(max-width:640px){.topnav a:not(.wa){display:none}}
 
 /* ---------- estrutura ---------- */
-.wrap{max-width:1160px;margin:0 auto;padding:28px 18px 56px}
-.layout{display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:start}
-@media(max-width:920px){.layout{grid-template-columns:1fr;gap:22px}}
-.intro{position:sticky;top:88px}
-@media(max-width:920px){.intro{position:static}}
-.kicker{font-size:12.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:0 0 10px}
-h1{font-size:clamp(30px,5.4vw,44px);line-height:1.12;letter-spacing:-.025em;margin:0 0 14px;font-weight:800}
-h1 .hl{color:var(--teal)}
-.lead{color:var(--dim);font-size:17px;margin:0 0 26px;max-width:46ch}
+.wrap{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.page-head{margin:4px 2px 18px}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.025em;margin:0 0 6px;font-weight:800}
+.lead{color:var(--dim);font-size:15.5px;margin:0}
 .flow{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0}
 .flow li{display:flex;gap:14px;position:relative;padding-bottom:20px}
 .flow li:last-child{padding-bottom:0}
@@ -225,56 +220,39 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 </header>
 
 <main class="wrap">
-  <div class="layout">
+  <section class="page-head" aria-labelledby="titulo">
+    <h1 id="titulo">Cadastramento de médicos</h1>
+    <p class="lead">Preencha os dados e envie os documentos.</p>
+  </section>
 
-    <section class="intro" aria-labelledby="titulo">
-      <p class="kicker">Página dos médicos</p>
-      <h1 id="titulo">Cadastre-se para a <span class="hl">entrevista</span> na VidaPlena.</h1>
-      <p class="lead">Preencha os seus dados e envie os documentos por esta página. A candidatura entra diretamente no painel da administração (ADM) da VidaPlena, onde a equipa a avalia e marca a entrevista consigo.</p>
-
-      <ol class="flow">
-        <li>
-          <span class="n">1</span>
-          <div><b>Cadastro e documentos</b>
-          <p>Nome, especialidade, cédula, contactos, disponibilidade e os documentos obrigatórios: BI e cartão de médico.</p></div>
-        </li>
-        <li>
-          <span class="n">2</span>
-          <div><b>Entrevista com a equipa</b>
-          <p>A ADM recebe a candidatura em privado, confirma os documentos e contacta-o pelo telefone/WhatsApp ou email para a entrevista.</p></div>
-        </li>
-        <li>
-          <span class="n">3</span>
-          <div><b>Aprovado, aparece na página principal</b>
-          <p>Só depois da aprovação é que o seu nome, especialidade e foto (se a enviar) passam para os <a href="https://vida-plena-dusky.vercel.app/#profissionais">Profissionais</a> da página principal.</p></div>
-        </li>
-      </ol>
-
-      <div class="privacy">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-        <div>
-          <b>Os documentos ficam só na ADM</b>
-          <p>O BI e o cartão de médico nunca são publicados na página principal nem enviados por WhatsApp. Servem apenas para a equipa confirmar a sua identidade e habilitação antes da entrevista.</p>
-        </div>
-      </div>
-
-      <p class="contacts">Dúvidas antes de enviar? Fale com a equipa no <a href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">WhatsApp +244 933 625 363</a> ou por email: <a href="mailto:vidaplena640@gmail.com">vidaplena640@gmail.com</a>.</p>
-    </section>
-
-    <section class="card" aria-labelledby="formTitulo">
+  <section class="card" aria-label="Cadastramento de médicos">
       <div id="formWrap">
-        <h2 id="formTitulo">Candidatura de médico</h2>
-        <p class="sub">Campos com <span style="color:var(--danger);font-weight:700">*</span> são obrigatórios. Leva cerca de 3 minutos.</p>
-
         <form id="candForm" novalidate>
           <fieldset>
-            <legend><span class="sn">1</span> Dados profissionais</legend>
+            <legend><span class="sn">1</span> Dados pessoais</legend>
             <div class="grid">
               <div class="field full">
                 <label class="lab" for="nome">Nome completo <span class="req">*</span></label>
                 <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Dra. Ana Miguel dos Santos">
                 <p class="err" id="err-nome">Escreva o seu nome completo.</p>
               </div>
+              <div class="field">
+                <label class="lab" for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com">
+                <p class="err" id="err-email">Indique um email válido.</p>
+              </div>
+              <div class="field">
+                <label class="lab" for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="+244 9XX XXX XXX">
+                
+                <p class="err" id="err-telefone">Indique um número de telefone válido.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="sn">2</span> Dados profissionais</legend>
+            <div class="grid">
               <div class="field">
                 <label class="lab" for="especialidade">Especialidade <span class="req">*</span></label>
                 <select id="especialidade" name="especialidade">
@@ -315,22 +293,9 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
                 <p class="hint">O número que consta no cartão de médico.</p>
                 <p class="err" id="err-cedula">Indique o número da cédula profissional.</p>
               </div>
-              <div class="field">
-                <label class="lab" for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="nome@exemplo.com">
-                <p class="err" id="err-email">Indique um email válido.</p>
-              </div>
-              <div class="field">
-                <label class="lab" for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
-                <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="+244 9XX XXX XXX">
-                <p class="hint">É por aqui que a equipa marca a entrevista.</p>
-                <p class="err" id="err-telefone">Indique um número de telefone válido.</p>
-              </div>
             </div>
-          </fieldset>
 
-          <fieldset>
-            <legend><span class="sn">2</span> Disponibilidade e modalidades</legend>
+            <p class="group-lab" style="margin-top:22px">Disponibilidade e modalidades</p>
 
             <p class="group-lab">Onde pode atender? <span class="req">*</span></p>
             <div class="choices" id="modalidades">
@@ -371,15 +336,15 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
               <div class="field full">
                 <label class="lab" for="resumo">Resumo profissional <span class="req">*</span></label>
                 <textarea id="resumo" placeholder="Formação, anos de experiência, onde trabalhou, áreas de interesse…"></textarea>
-                <p class="hint">Este resumo ajuda a equipa na entrevista. Se for aprovado, uma versão curta pode aparecer no seu perfil público.</p>
+                
                 <p class="err" id="err-resumo">Escreva um resumo breve (pelo menos algumas linhas).</p>
               </div>
             </div>
           </fieldset>
 
           <fieldset>
-            <legend><span class="sn">3</span> Documentos privados</legend>
-            <p class="sec-note">PDF, JPG ou PNG, até 3 MB cada. Ficam guardados apenas na ADM — nunca na página principal nem no WhatsApp.</p>
+            <legend><span class="sn">3</span> Documentos</legend>
+            <p class="sec-note">PDF, JPG ou PNG, até 3 MB cada. Documentos privados.</p>
             <div class="docs">
               <div class="doc" id="doc-bi">
                 <div class="dhead">
@@ -410,7 +375,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg>
                   <b>Currículo (CV) <span class="opt">opcional</span></b>
                 </div>
-                <p>Ajuda a equipa a preparar a entrevista.</p>
+                <p>Documento opcional.</p>
                 <label class="pick" for="file-cv">Escolher ficheiro</label>
                 <input type="file" id="file-cv" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
                 <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="cv">Remover</button></div>
@@ -422,7 +387,7 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-4 4 3 3-2.5L21 18"/></svg>
                   <b>Foto profissional <span class="opt">opcional</span></b>
                 </div>
-                <p>Só é publicada nos Profissionais depois da aprovação. JPG ou PNG.</p>
+                <p>JPG ou PNG.</p>
                 <label class="pick" for="file-foto">Escolher foto</label>
                 <input type="file" id="file-foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
                 <div class="fileline"><span class="fname"></span><span class="sz"></span><button type="button" class="rm" data-clear="foto">Remover</button></div>
@@ -433,37 +398,36 @@ footer{border-top:1px solid var(--line);background:var(--surface)}
 
           <label class="consent" id="consentWrap">
             <input type="checkbox" id="consentimento">
-            <span><b>Consentimento.</b> Autorizo a VidaPlena a tratar os meus dados e documentos apenas para avaliar esta candidatura e marcar a entrevista. Sei que o BI e o cartão de médico ficam privados na ADM, que nada é publicado sem aprovação, e que a foto, se a enviar, só aparece no meu perfil público depois de aprovado. Posso pedir a correção ou eliminação dos dados por <b>vidaplena640@gmail.com</b>.</span>
+            <span><b>Consentimento.</b> Autorizo a VidaPlena a tratar os meus dados e documentos para este cadastramento. O BI e o cartão de médico ficam privados.</span>
           </label>
           <p class="err" id="err-consentimento" style="margin-top:8px">É preciso aceitar o consentimento para enviar.</p>
 
           <button type="submit" class="submit" id="submitBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4 18-7z"/></svg>
-            <span>Enviar candidatura para entrevista</span>
+            <span>Cadastrar</span>
           </button>
           <div class="status" id="status" role="status" aria-live="polite"></div>
-          <p class="fineprint">Ao enviar, a candidatura entra diretamente na ADM da VidaPlena. Não envie o BI nem o cartão de médico por WhatsApp.</p>
+          <p class="fineprint">Não envie o BI nem o cartão de médico por WhatsApp.</p>
         </form>
       </div>
 
       <div class="success" id="success" tabindex="-1">
         <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></div>
-        <h2>Candidatura enviada.</h2>
-        <p id="successText">A sua candidatura entrou na ADM da VidaPlena, com os documentos em privado. Guarde a referência:</p>
+        <h2>Cadastramento enviado.</h2>
+        <p id="successText">Guarde a referência:</p>
         <div><span class="refcode" id="refCode">VP-MED-0000</span></div>
         <ul class="next">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>A equipa confirma o BI e o cartão de médico na ADM — nada fica público nesta fase.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Recebe o contacto para a entrevista pelo telefone/WhatsApp ou email que indicou.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Se for aprovado, o seu perfil passa para os Profissionais da página principal.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Os documentos ficam privados.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>A equipa pode contactá-lo pelo telefone/WhatsApp ou email indicado.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Guarde a referência do cadastramento.</span></li>
         </ul>
         <div class="btnrow">
           <a class="btn primary" href="https://vida-plena-dusky.vercel.app/#profissionais">Ver Profissionais</a>
           <a class="btn ghost" id="waAfter" href="https://wa.me/244933625363?s=t" target="_blank" rel="noopener">Avisar no WhatsApp</a>
         </div>
-        <p style="margin-top:16px;font-size:13.5px">O aviso no WhatsApp leva só o seu nome e a referência — os documentos ficam na ADM, como deve ser.</p>
+        <p style="margin-top:16px;font-size:13.5px">O aviso no WhatsApp leva só o seu nome e a referência.</p>
       </div>
-    </section>
-  </div>
+  </section>
 </main>
 
 <footer>
@@ -682,7 +646,7 @@ $("#candForm").addEventListener("submit",function(e){
   sending=true;
   var btn=$("#submitBtn"), btnHtml=btn.innerHTML;
   btn.disabled=true;
-  btn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>A enviar candidatura e documentos…</span>';
+  btn.innerHTML='<span class="spinner" aria-hidden="true"></span><span>A cadastrar…</span>';
 
   var especialidade = espSel.value==="Outra" ? $("#outraEspecialidade").value.trim() : espSel.value;
   var ref="VP-MED-"+Math.random().toString(36).slice(2,6).toUpperCase();
@@ -775,10 +739,10 @@ $("#candForm").addEventListener("submit",function(e){
     var s=$("#success");
     $("#refCode").textContent=ref;
     $("#successText").textContent="Obrigado, "+candidatura.nome.split(" ")[0]+
-      ". A sua candidatura ("+candidatura.especialidade+") entrou na ADM da VidaPlena, com os documentos em privado. Guarde a referência:";
+      ". Cadastramento recebido ("+candidatura.especialidade+"). Guarde a referência:";
     $("#waAfter").href="https://wa.me/244933625363?s=t&text="+
       encodeURIComponent("Olá, VidaPlena! Sou "+candidatura.nome+" ("+candidatura.especialidade+
-        "). Enviei a minha candidatura de médico pela página dos médicos. Referência: "+ref+".");
+        "). Fiz o meu cadastramento de médico. Referência: "+ref+".");
     s.classList.add("on");
     s.focus();
     s.scrollIntoView({behavior:"smooth",block:"start"});
